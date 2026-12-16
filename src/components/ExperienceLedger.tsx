@@ -37,10 +37,6 @@ const STRUCTURED_HIGHLIGHTS: Record<string, StructuredHighlight[]> = {
       body: "Certified across Buffer (alignment), CHRF (robot sensors & actuators), CC (15-site fleet coordination), and CAS (real-time Collision Avoidance with on-site teams).",
     },
     {
-      lead: "Cloud GUI Productivity Tooling",
-      body: "Built AI-assisted (“vibe”) coded workflow utilities and independently deployed them into Symbotic’s Cloud GUI as a personal internal product.",
-    },
-    {
       lead: "90%-Accurate ROS 2 & Gazebo Replica",
       body: "Self-taught ROS 2 and Gazebo to simulate warehouse operations and record SOP-compliant onboarding walkthroughs that reduce incident handling time.",
     },
@@ -805,11 +801,6 @@ export function ExperienceLedger() {
               Field Operations, CAD &amp; Automation
             </h2>
           </div>
-
-          <p className="max-w-sm text-sm italic leading-relaxed text-[#A3A3A3]">
-            Follow the trajectory from 2023 to present—click any milestone node
-            to lock the robotic arm and inspect its full scope.
-          </p>
         </motion.div>
 
         {/* DESKTOP (md+): Open Winding S-Curve Path + Thick 6-DOF Robotic Arm Tracer */}
@@ -908,7 +899,7 @@ export function ExperienceLedger() {
                 <div
                   key="idle-career-milestone-plaque"
                   style={{
-                    right: `${((1000 - 322) / 1000) * 100}%`,
+                    right: `calc(${((1000 - 322) / 1000) * 100}% + 120px)`,
                     top: `${(ARM_BASE.y / 540) * 100}%`,
                   }}
                   className="pointer-events-none absolute z-10 -translate-y-1/2"
@@ -916,7 +907,7 @@ export function ExperienceLedger() {
                   <div className="relative flex items-center">
                     <div className="relative px-1 text-right">
                       <p className="font-reaga whitespace-nowrap text-2xl font-normal tracking-wider text-white lg:text-4xl">
-                        Career Path
+                        Career Milestone
                       </p>
                       <p className="tabular-nums-editorial mt-1.5 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A3A3A3]">
                         2023 — Present
@@ -1050,7 +1041,6 @@ export function ExperienceLedger() {
                 <span className="tabular-nums-editorial font-semibold">
                   2023 → 2026–Present Trajectory
                 </span>
-                <span>Click any milestone node to open its full dossier</span>
               </motion.div>
             )}
           </AnimatePresence>

@@ -10,14 +10,12 @@
 export type ShowcaseCategory =
   | "All"
   | "Simulation & 3D"
-  | "Mechanical & CAD"
-  | "Tool Prototyping";
+  | "Mechanical & CAD";
 
 export type ProjectCategory = Exclude<ShowcaseCategory, "All">;
 
 export type SchematicVariant =
   | "ros2-gazebo"
-  | "cloud-gui"
   | "cad-machinery"
   | "drone-rig"
   | "metaverse-3d"
@@ -213,8 +211,8 @@ export const INTRO_PILLARS: IntroPillar[] = [
   {
     id: "simulation",
     code: "03",
-    label: "Simulation & Tools",
-    statement: "90%-accurate ROS 2 / Gazebo Digital Twins & deployed Cloud GUI utilities.",
+    label: "Simulation & 3D",
+    statement: "90%-accurate ROS 2 / Gazebo Digital Twins & SOP-compliant visual walkthroughs.",
   },
 ];
 
@@ -267,11 +265,10 @@ export const SYMBOTIC_PROGRESSION: SymboticLevel[] = [
     responsibilities: [
       "Balance high-priority exception queues across 15 concurrent automated distribution centers.",
       "Coordinate bot routing and intervention timing so localized delays do not cascade into bottlenecks.",
-      "Independently built and deployed Cloud GUI productivity tooling to trim repetitive lookups.",
     ],
-    systemsFocus: ["15 Active Sites", "Fleet Monitoring", "Queue Prioritization", "Cloud GUI"],
+    systemsFocus: ["15 Active Sites", "Fleet Monitoring", "Queue Prioritization"],
     operationalOutcome:
-      "Sustained multi-site fleet throughput while shipping self-made operator productivity tools.",
+      "Sustained multi-site fleet throughput and response-time targets across 15 concurrent distribution centers.",
   },
   {
     step: 4,
@@ -311,10 +308,9 @@ export const EXPERIENCE_LEDGER: ExperienceItem[] = [
     isCurrent: true,
     badge: "4-Level SOP Certified · 15 Sites",
     summary:
-      "Progressed through all four certified operational tiers—from cell-level buffer handling to multi-site fleet coordination and live Collision Avoidance—while shipping personal Cloud GUI tools and a 90%-accurate ROS 2 / Gazebo simulation.",
+      "Progressed through all four certified operational tiers—from cell-level buffer handling to multi-site fleet coordination and live Collision Avoidance—while building a 90%-accurate ROS 2 / Gazebo simulation.",
     highlights: [
       "Certified across all 4 SOP tiers: Buffer (alignment), CHRF (robot sensors/actuators), CC (15-site fleet coordination), and CAS (real-time Collision Avoidance with on-site teams).",
-      "Built AI-assisted (“vibe”) coded productivity utilities and independently deployed them into Symbotic’s Cloud GUI as a personal internal product.",
       "Self-taught ROS 2 and Gazebo to build a 90%-accurate factory robot replica, recording clear onboarding walkthroughs that reduce handling time within SOPs.",
     ],
     hasSymboticLevels: true,
@@ -400,7 +396,6 @@ export const SHOWCASE_CATEGORIES: ShowcaseCategory[] = [
   "All",
   "Simulation & 3D",
   "Mechanical & CAD",
-  "Tool Prototyping",
 ];
 
 export const PROJECTS: ProjectItem[] = [
@@ -522,124 +517,8 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: "cloud-gui-tools",
-    index: "02",
-    slug: "symbotic-cloud-gui-productivity-tools",
-    title: "Cloud GUI Productivity Tools (Symbotic)",
-    category: "Tool Prototyping",
-    year: "2026",
-    organization: "Symbotic",
-    role: "Tool Builder & Robotic Teleoperator Specialist",
-    timeline: "Jan 2026 – Present",
-    location: "Ho Chi Minh City, Vietnam",
-    metricBadge: "Cloud GUI Deployed",
-    highlightNote: "Independently Shipped Internal Product",
-    brief:
-      "Managing live exceptions across 15 warehouse sites involved repetitive manual lookups and fragmented UI clicks that slowed every shift intervention. Prototyped focused AI-assisted workflow utilities and independently deployed them inside Symbotic’s Cloud GUI as a live internal product.",
-    highlights: [
-      "Independently built and deployed as a personal internal product inside Symbotic’s Cloud GUI.",
-      "Eliminates repetitive cross-site lookups to cut handling seconds while preserving SOP accuracy.",
-    ],
-    summary:
-      "AI-assisted (“vibe”) coded workflow tools built to eliminate repetitive operator friction and independently deployed into Symbotic’s Cloud GUI as a personal productivity product.",
-    problem:
-      "Coordinating live exceptions across 15 warehouse sites involved repetitive manual lookups and fragmented UI steps that added avoidable seconds to every handled incident.",
-    action:
-      "Prototyped focused, operator-first web utilities using AI-assisted (“vibe”) coding workflows, iterating directly on real shift bottlenecks and deploying them independently into the Cloud GUI.",
-    impact:
-      "Shipped as a live personal internal product inside Symbotic’s Cloud GUI, streamlining repetitive actions and cutting operator handling time while maintaining strict SOP accuracy.",
-    deepDive: {
-      challenge:
-        "During high-concurrency multi-site teleoperation across 15 active distribution centers, routine triage required repetitive manual clicks and context switches across separate interface views, compounding cognitive load over long shifts.",
-      approach:
-        "Mapped the highest-frequency operator friction points directly from live floor shifts and used rapid AI-assisted (“vibe”) prototyping in HTML, CSS, JavaScript, and TypeScript to validate lightweight workflow shortcuts.",
-      solution:
-        "Engineered and independently deployed a cohesive set of operator productivity utilities directly into Symbotic’s Cloud GUI, collapsing multi-step lookups into fast, SOP-safe interactions.",
-      measurableImpact:
-        "Operates as a shipped personal internal tool inside the live Cloud GUI, trimming repetitive handling seconds per incident without introducing workflow risk or deviating from certified SOP protocols.",
-    },
-    tags: [
-      "AI-Assisted Prototyping",
-      "Cloud GUI",
-      "JavaScript / TypeScript",
-      "HTML / CSS",
-      "Workflow Automation",
-      "Operator UX",
-    ],
-    schematicVariant: "cloud-gui",
-    impactToggle: {
-      title: "Operator Workflow Impact",
-      before: {
-        tabLabel: "Before: Manual Workflow",
-        headline: "Repetitive multi-tab checks across 15 warehouse sites",
-        metric: "Manual UI Steps",
-        summary:
-          "Routine incident triage required repetitive manual cross-checking across separate interface panels under high queue concurrency.",
-        bullets: [
-          "Extra clicks and context switches per handled exception",
-          "Higher cognitive load when juggling 15 simultaneous warehouse queues",
-          "Friction accumulated across hundreds of daily teleoperation events",
-        ],
-      },
-      after: {
-        tabLabel: "After: Cloud GUI Tool",
-        headline: "Independently deployed Cloud GUI productivity suite",
-        metric: "Live Internal Tool",
-        summary:
-          "Custom operator utilities embedded directly inside the Cloud GUI collapse repetitive steps into fast, SOP-safe actions.",
-        bullets: [
-          "Independently prototyped and deployed into the live Cloud GUI",
-          "Directly trims repetitive handling seconds while preserving SOP checks",
-          "Built rapidly via AI-assisted (“vibe”) engineering tied to real floor needs",
-        ],
-      },
-    },
-    media: [
-      {
-        id: "cloud-gui-screenshot",
-        type: "image",
-        src: "/media/symbotic-cloud-gui-tools.png",
-        dropPath: "public/media/symbotic-cloud-gui-tools.png",
-        alt: "Cloud GUI productivity tools interface overview",
-        caption:
-          "Sanitized interface view of the custom operator productivity utilities deployed inside the Cloud GUI.",
-        placeholderTitle: "Cloud GUI Productivity Suite — Screenshot Slot",
-        placeholderSubtitle:
-          "Drop a redacted UI screenshot into public/media/symbotic-cloud-gui-tools.png to replace this plate.",
-      },
-      {
-        id: "cloud-gui-video",
-        type: "video",
-        src: "/media/symbotic-cloud-gui-demo.mp4",
-        dropPath: "public/media/symbotic-cloud-gui-demo.mp4",
-        alt: "Cloud GUI workflow demo video",
-        caption:
-          "Workflow comparison demonstrating streamlined operator actions inside the Cloud GUI tool.",
-        placeholderTitle: "Operator Workflow Walkthrough — Video Slot",
-        placeholderSubtitle:
-          "Drop an MP4 clip into public/media/symbotic-cloud-gui-demo.mp4 for interactive playback.",
-      },
-    ],
-    gallery: [
-      {
-        src: "/media/symbotic-cloud-gui-demo.mp4",
-        caption:
-          "Operator workflow walkthrough comparing manual multi-panel triage against the deployed Cloud GUI shortcut.",
-        type: "video",
-        poster: "/media/symbotic-cloud-gui-tools.png",
-      },
-      {
-        src: "/media/symbotic-cloud-gui-tools.png",
-        caption:
-          "Sanitized view of the internal Cloud GUI utility interface designed for rapid multi-site reference.",
-        type: "image",
-        alt: "Cloud GUI productivity tools interface overview",
-      },
-    ],
-  },
-  {
     id: "autotech-machinery",
-    index: "03",
+    index: "02",
     slug: "autotech-automated-machinery-machine-base",
     title: "Large Automated Machinery & Machine Base (Autotech)",
     category: "Mechanical & CAD",
@@ -755,7 +634,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "rmit-drone-rig",
-    index: "04",
+    index: "03",
     slug: "rmit-3d-printed-drone-load-cell-rig",
     title: "3D-Printed Drone & Load-Cell Thrust Rig (RMIT)",
     category: "Mechanical & CAD",
@@ -848,7 +727,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "hpt-metaverse-portal",
-    index: "05",
+    index: "04",
     slug: "hpt-3d-metaverse-admin-portal",
     title: "3D Metaverse & Admin Portal (HPT Vietnam)",
     category: "Simulation & 3D",
@@ -937,7 +816,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "autotech-abb-robot",
-    index: "06",
+    index: "05",
     slug: "autotech-6dof-abb-robot-path-optimization",
     title: "6-DOF ABB Robot Path Optimization (Autotech Intern)",
     category: "Simulation & 3D",

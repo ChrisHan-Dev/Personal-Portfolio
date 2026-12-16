@@ -50,7 +50,7 @@ function PortraitFrame() {
               src="/media/portrait.jpg"
               alt="Portrait of Han To Phong"
               onError={() => setMissing(true)}
-              className="h-full w-full object-cover grayscale contrast-125 brightness-90 transition-transform duration-700 ease-out group-hover:scale-105"
+              className="h-full w-full object-cover contrast-[1.15] transition-transform duration-700 ease-out group-hover:scale-105"
             />
           </motion.div>
         )}

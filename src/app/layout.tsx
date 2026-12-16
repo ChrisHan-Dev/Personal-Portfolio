@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${PROFILE.name} — Mechatronics, Robotics & Automation Engineer`,
     description:
-      "Proof-of-work portfolio spanning ROS 2/Gazebo factory simulation, Cloud GUI workflow tooling, SolidWorks machinery CAD, and multi-site warehouse robotics.",
+      "Proof-of-work portfolio spanning ROS 2/Gazebo factory simulation, SolidWorks machinery CAD, and multi-site warehouse robotics.",
     type: "website",
   },
 };

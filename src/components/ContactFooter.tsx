@@ -239,9 +239,6 @@ export function ContactFooter() {
             © {new Date().getFullYear()} {PROFILE.name} ({PROFILE.alias}).
             Proof-of-Work Engineering Portfolio.
           </p>
-          <p className="uppercase tracking-[0.14em]">
-            Monochrome Editorial · Times New Roman
-          </p>
         </div>
       </div>
     </footer>
