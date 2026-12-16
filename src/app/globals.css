@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #0a0a0a;
+  --bg-surface: #121212;
+  --bg-surface-hover: #171717;
+  --border-hairline: #262626;
+  --border-strong: #525252;
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+  --accent-bg: #ffffff;
+  --accent-fg: #171717;
+  --grid-line: rgba(255, 255, 255, 0.045);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-serif: "Times New Roman", Times, Georgia, serif;
+  --font-sans: "Times New Roman", Times, Georgia, serif;
+  --font-reaga: var(--font-reaga-vintage), "ReagaVintage", "Times New Roman", Times, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0a0a0a;
+    color: #ffffff;
+    font-family: "Times New Roman", Times, Georgia, serif;
+  }
+
+  body {
+    background-color: #0a0a0a;
+    color: #ffffff;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #ffffff;
+    color: #171717;
+  }
+}
+
+.tabular-nums-editorial {
+  font-variant-numeric: tabular-nums;
+}
+
+.schematic-grid {
+  background-image: linear-gradient(
+      to right,
+      var(--grid-line) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
