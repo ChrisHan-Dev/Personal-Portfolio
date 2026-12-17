@@ -19,7 +19,7 @@ export function ImpactToggleWidget({
   return (
     <div className="py-2">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800 pb-4">
-        <p className="text-[11px] uppercase tracking-[0.18em] text-[#A3A3A3]">
+        <p className="text-[15px] uppercase tracking-[0.18em] text-[#A3A3A3]">
           Workflow Impact Toggle · {toggle.title}
         </p>
         <span className="tabular-nums-editorial text-xs uppercase tracking-[0.16em] text-[#FFFFFF]">

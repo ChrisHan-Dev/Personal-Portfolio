@@ -21,7 +21,7 @@ export default function HomePage() {
       <SectionIndexRail />
 
       {/* Editorial Content Spine */}
-      <div className="relative z-10 lg:pl-20 xl:pl-52">
+      <div className="relative z-10 lg:pl-20 xl:pl-60">
         <main>
           <HeroIntro />
           <ExperienceLedger />

@@ -653,7 +653,7 @@ function MilestoneDossierPanel({
             type="button"
             onClick={onClose}
             aria-label="Close experience details"
-            className="inline-flex shrink-0 items-center gap-1.5 self-start border border-neutral-700 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D4D4D4] transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0A0A0A]"
+            className="inline-flex shrink-0 items-center gap-1.5 self-start border border-neutral-700 px-3 py-1.5 text-[15px] font-semibold uppercase tracking-[0.16em] text-[#D4D4D4] transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0A0A0A]"
           >
             <span>Close</span>
             <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -664,7 +664,7 @@ function MilestoneDossierPanel({
       {/* Main Content Body: Clear 2-Column Hierarchy (Overview Left | Bold Key Deliverables Right) */}
       <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-12">
         <div className="md:col-span-5">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#A3A3A3]">
+          <p className="text-[15px] font-bold uppercase tracking-[0.18em] text-[#A3A3A3]">
             Role Overview
           </p>
           <p className="mt-2.5 text-base leading-relaxed text-[#E5E5E5]">
@@ -687,7 +687,7 @@ function MilestoneDossierPanel({
         </div>
 
         <div className="border-l border-neutral-800 pl-5 md:col-span-7">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFFFFF]">
+          <p className="text-[15px] font-bold uppercase tracking-[0.18em] text-[#FFFFFF]">
             Key Impact &amp; Deliverables
           </p>
 
@@ -696,7 +696,7 @@ function MilestoneDossierPanel({
               ? highlights.map((entry) => (
                   <li
                     key={entry.lead}
-                    className="flex items-start gap-3 text-sm leading-relaxed text-[#D4D4D4] sm:text-[15px]"
+                    className="flex items-start gap-3 text-sm leading-relaxed text-[#D4D4D4] sm:text-[19px]"
                   >
                     <span
                       className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFFFFF]"
@@ -713,7 +713,7 @@ function MilestoneDossierPanel({
               : item.highlights.map((bullet) => (
                   <li
                     key={bullet}
-                    className="flex items-start gap-3 text-sm leading-relaxed text-[#D4D4D4] sm:text-[15px]"
+                    className="flex items-start gap-3 text-sm leading-relaxed text-[#D4D4D4] sm:text-[19px]"
                   >
                     <span
                       className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFFFFF]"
@@ -794,7 +794,7 @@ export function ExperienceLedger() {
           className="mb-14 flex flex-col justify-between gap-4 border-b border-neutral-800 pb-8 md:flex-row md:items-end"
         >
           <div>
-            <p className="tabular-nums-editorial text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A3A3A3]">
+            <p className="tabular-nums-editorial text-[15px] font-semibold uppercase tracking-[0.2em] text-[#A3A3A3]">
               02 / Experience
             </p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-5xl">
@@ -909,7 +909,7 @@ export function ExperienceLedger() {
                       <p className="font-reaga whitespace-nowrap text-2xl font-normal tracking-wider text-white lg:text-4xl">
                         Career Milestone
                       </p>
-                      <p className="tabular-nums-editorial mt-1.5 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A3A3A3]">
+                      <p className="tabular-nums-editorial mt-1.5 whitespace-nowrap text-[14px] font-semibold uppercase tracking-[0.22em] text-[#A3A3A3]">
                         2023 — Present
                       </p>
                     </div>
@@ -994,7 +994,7 @@ export function ExperienceLedger() {
                     </span>
 
                     <span
-                      className={`mt-1.5 block text-[10px] font-semibold uppercase tracking-[0.18em] transition-opacity ${
+                      className={`mt-1.5 block text-[14px] font-semibold uppercase tracking-[0.18em] transition-opacity ${
                         isSelected
                           ? "text-[#FFFFFF] opacity-100"
                           : isHovered

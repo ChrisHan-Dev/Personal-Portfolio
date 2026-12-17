@@ -80,7 +80,7 @@ export function MediaViewer({
                 </div>
 
                 <div className="relative z-10 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#525252] bg-[#0A0A0A]/95 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-[#FFFFFF]">
+                  <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#525252] bg-[#0A0A0A]/95 px-2.5 py-1 text-[14px] uppercase tracking-[0.16em] text-[#FFFFFF]">
                     {activeAsset.type === "video" ? (
                       <>
                         <Film className="h-3 w-3" aria-hidden="true" />
@@ -94,7 +94,7 @@ export function MediaViewer({
                     )}
                   </span>
 
-                  <span className="rounded-[2px] border border-[#262626] bg-[#0A0A0A]/95 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-[#A3A3A3]">
+                  <span className="rounded-[2px] border border-[#262626] bg-[#0A0A0A]/95 px-2.5 py-1 text-[14px] uppercase tracking-[0.14em] text-[#A3A3A3]">
                     Monochrome Placeholder
                   </span>
                 </div>
@@ -115,7 +115,7 @@ export function MediaViewer({
                       <p className="mt-0.5 text-xs leading-relaxed text-[#A3A3A3]">
                         {activeAsset.placeholderSubtitle}
                       </p>
-                      <div className="mt-2 inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-[2px] border border-[#262626] bg-[#121212] px-2.5 py-1 text-[11px] text-[#A3A3A3]">
+                      <div className="mt-2 inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-[2px] border border-[#262626] bg-[#121212] px-2.5 py-1 text-[15px] text-[#A3A3A3]">
                         <span className="uppercase tracking-[0.12em]">
                           Asset path:
                         </span>
@@ -149,7 +149,7 @@ export function MediaViewer({
                   whileHover={{ y: -2, borderColor: "#FFFFFF" }}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => setSelectedIndex(idx)}
-                  className={`inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-1.5 text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-1.5 text-[15px] uppercase tracking-[0.14em] transition-colors ${
                     isSelected
                       ? "border-[#FFFFFF] bg-[#FFFFFF] text-[#171717]"
                       : "border-[#262626] bg-[#0A0A0A] text-[#A3A3A3] hover:text-[#FFFFFF]"
@@ -161,7 +161,7 @@ export function MediaViewer({
                     <ImageIcon className="h-3 w-3" aria-hidden="true" />
                   )}
                   <span className="tabular-nums-editorial">
-                    {item.type === "video" ? "Video" : "Plate"} 0{idx + 1}
+                    {item.type === "video" ? "Video" : "Fig."} 0{idx + 1}
                   </span>
                 </motion.button>
               );

@@ -61,7 +61,7 @@ function ShowcaseMediaFrame({
               onError={() => markFailed(primary.src)}
               className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/media:scale-[1.02]"
             />
-            <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 border border-[#525252] bg-[#0A0A0A]/85 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-[#FFFFFF] backdrop-blur-xs">
+            <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 border border-[#525252] bg-[#0A0A0A]/85 px-2.5 py-1 text-[14px] uppercase tracking-[0.16em] text-[#FFFFFF] backdrop-blur-xs">
               <Film className="h-3 w-3" aria-hidden="true" />
               <span>Looping Preview</span>
             </span>
@@ -90,21 +90,21 @@ function ShowcaseMediaFrame({
 
           {/* Top Bar inside Placeholder */}
           <div className="relative z-10 flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 border border-[#525252] bg-[#0A0A0A]/90 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-[#FFFFFF]">
+            <span className="inline-flex items-center gap-1.5 border border-[#525252] bg-[#0A0A0A]/90 px-2.5 py-1 text-[14px] uppercase tracking-[0.16em] text-[#FFFFFF]">
               {primary.type === "video" ? (
                 <>
                   <Film className="h-3 w-3" aria-hidden="true" />
-                  <span>MP4 Showcase Plate</span>
+                  <span>MP4 Showcase</span>
                 </>
               ) : (
                 <>
                   <ImageIcon className="h-3 w-3" aria-hidden="true" />
-                  <span>Visual Showcase Plate</span>
+                  <span>Visual Showcase</span>
                 </>
               )}
             </span>
 
-            <span className="tabular-nums-editorial border border-[#262626] bg-[#0A0A0A]/90 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-[#A3A3A3]">
+            <span className="tabular-nums-editorial border border-[#262626] bg-[#0A0A0A]/90 px-2.5 py-1 text-[14px] uppercase tracking-[0.14em] text-[#A3A3A3]">
               Dossier {project.index}
             </span>
           </div>
@@ -115,11 +115,11 @@ function ShowcaseMediaFrame({
               <p className="truncate text-xs tracking-[0.04em] text-[#FFFFFF]">
                 {primary.placeholderTitle}
               </p>
-              <p className="mt-0.5 truncate font-mono text-[10px] text-[#A3A3A3]">
+              <p className="mt-0.5 truncate font-mono text-[14px] text-[#A3A3A3]">
                 {primary.dropPath}
               </p>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1 text-[10px] uppercase tracking-[0.16em] text-[#A3A3A3] transition-colors group-hover/media:text-[#FFFFFF]">
+            <span className="inline-flex shrink-0 items-center gap-1 text-[14px] uppercase tracking-[0.16em] text-[#A3A3A3] transition-colors group-hover/media:text-[#FFFFFF]">
               <span>Inspect</span>
               <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
             </span>
@@ -160,7 +160,7 @@ export function ProofOfWorkSection({
           className="mb-10 flex flex-col justify-between gap-4 border-b border-[#262626] pb-8 md:flex-row md:items-end"
         >
           <div>
-            <p className="tabular-nums-editorial text-[11px] uppercase tracking-[0.2em] text-[#A3A3A3]">
+            <p className="tabular-nums-editorial text-[15px] uppercase tracking-[0.2em] text-[#A3A3A3]">
               03 / Proof of Work
             </p>
             <h2 className="mt-3 text-3xl font-normal tracking-tight text-[#FFFFFF] sm:text-5xl">
@@ -232,7 +232,7 @@ export function ProofOfWorkSection({
                 <div className="flex h-full flex-col justify-between gap-6 lg:col-span-5">
                   <div>
                     {/* Micro-header */}
-                    <p className="tabular-nums-editorial text-[11px] uppercase tracking-[0.2em] text-[#A3A3A3]">
+                    <p className="tabular-nums-editorial text-[15px] uppercase tracking-[0.2em] text-[#A3A3A3]">
                       {project.index} / {project.category.toUpperCase()} ·{" "}
                       {project.year}
                     </p>
@@ -259,13 +259,13 @@ export function ProofOfWorkSection({
                     </p>
 
                     {/* Concise 2-Sentence Brief */}
-                    <p className="mt-5 text-sm leading-relaxed text-[#D4D4D4] sm:text-[15px]">
+                    <p className="mt-5 text-sm leading-relaxed text-[#D4D4D4] sm:text-[19px]">
                       {project.brief}
                     </p>
                   </div>
 
                   {/* Open Editorial Tech Stack Strip (No Boxed Chips) */}
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-neutral-800 pt-4 text-[11px] uppercase tracking-[0.12em] text-[#A3A3A3]">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-neutral-800 pt-4 text-[15px] uppercase tracking-[0.12em] text-[#A3A3A3]">
                     {project.tags.map((tag, idx) => (
                       <span key={tag} className="inline-flex items-center gap-2.5">
                         {idx > 0 ? (
@@ -291,7 +291,7 @@ export function ProofOfWorkSection({
                     <div className="min-w-0 flex-1 space-y-2.5">
                       {/* Open Editorial Metric Line */}
                       <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                        <span className="tabular-nums-editorial text-[11px] uppercase tracking-[0.18em] text-[#FFFFFF]">
+                        <span className="tabular-nums-editorial text-[15px] uppercase tracking-[0.18em] text-[#FFFFFF]">
                           {project.metricBadge}
                         </span>
                         {project.highlightNote ? (
@@ -320,17 +320,34 @@ export function ProofOfWorkSection({
                       </ul>
                     </div>
 
-                    {/* Crisp Interactive Case Study Button with Hover Inversion */}
-                    <Link
-                      href={`/projects/${project.slug}`}
-                      className="group/cta inline-flex shrink-0 items-center justify-center gap-2 self-start border border-white bg-[#0A0A0A] px-4 py-2.5 text-xs uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-white hover:text-black focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF] sm:self-end"
-                    >
-                      <span>View Full Case Study</span>
-                      <ArrowRight
-                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </Link>
+                    {/* Crisp Interactive Case Study & External Showcase CTAs */}
+                    <div className="flex shrink-0 flex-wrap items-center gap-2.5 self-start sm:self-end">
+                      {project.externalLink ? (
+                        <a
+                          href={project.externalLink.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/ext inline-flex items-center justify-center gap-1.5 border border-neutral-600 bg-[#0A0A0A] px-3.5 py-2.5 text-xs uppercase tracking-[0.14em] text-neutral-200 transition-colors duration-200 hover:border-white hover:text-white focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
+                        >
+                          <span>{project.externalLink.label}</span>
+                          <ArrowUpRight
+                            className="h-3.5 w-3.5 transition-transform duration-200 group-hover/ext:-translate-y-0.5 group-hover/ext:translate-x-0.5"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      ) : null}
+
+                      <Link
+                        href={`/projects/${project.slug}`}
+                        className="group/cta inline-flex items-center justify-center gap-2 border border-white bg-[#0A0A0A] px-4 py-2.5 text-xs uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-white hover:text-black focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
+                      >
+                        <span>View Full Case Study</span>
+                        <ArrowRight
+                          className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>

@@ -62,6 +62,14 @@ export interface ProjectDeepDive {
   measurableImpact: string;
 }
 
+export interface ProjectDocument {
+  id: string;
+  title: string;
+  subtitle: string;
+  href: string;
+  format: "PDF" | "XLSX";
+}
+
 export interface ProjectItem {
   id: string;
   index: string;
@@ -91,6 +99,7 @@ export interface ProjectItem {
   };
   media: MediaAsset[];
   gallery?: ProjectGalleryItem[];
+  documents?: ProjectDocument[];
 }
 
 export interface SymboticLevel {
@@ -591,44 +600,130 @@ export const PROJECTS: ProjectItem[] = [
     },
     media: [
       {
-        id: "autotech-base-cad",
+        id: "autotech-robotic-cell",
         type: "image",
-        src: "/media/autotech-machine-base-cad.png",
-        dropPath: "public/media/autotech-machine-base-cad.png",
-        alt: "SolidWorks 3D assembly of automated machine base and frame",
+        src: "/media/autotech-2025/autotech-robotic-cell.jpg",
+        dropPath: "public/media/autotech-2025/autotech-robotic-cell.jpg",
+        alt: "SolidWorks 3D assembly of enclosed 6-DOF automated robotic cell",
         caption:
-          "SolidWorks assembly highlighting the credited machine base structure, mounting plates, and vendor actuator interfaces.",
-        placeholderTitle: "SolidWorks Machine Base Assembly — Render Slot",
+          "Enclosed 6-DOF automated robotic cell integrating safety perimeter gates, HMI panel, signal tower, and multi-station rotary fixtures.",
+        placeholderTitle: "Enclosed 6-DOF Robotic Cell — CAD Render",
         placeholderSubtitle:
-          "Drop a SolidWorks render or technical drawing into public/media/autotech-machine-base-cad.png.",
+          "SolidWorks full-cell assembly with HMI, safety enclosure, and machine base.",
       },
       {
-        id: "autotech-line-detail",
+        id: "autotech-laser-station-enclosed",
         type: "image",
-        src: "/media/autotech-automation-line.png",
-        dropPath: "public/media/autotech-automation-line.png",
-        alt: "Automated inspection station with HMI, E-Box, and safety gate integration",
+        src: "/media/autotech-2025/autotech-laser-station-enclosed.jpg",
+        dropPath: "public/media/autotech-2025/autotech-laser-station-enclosed.jpg",
+        alt: "Automated laser marking and inspection workstation with safety hood and cabinet base",
         caption:
-          "Sub-assembly integration showing HMI placement, pneumatic routing, E-Box clearance, and safety gate interlocks.",
-        placeholderTitle: "Automation Line & Sub-Assembly Detail",
-        placeholderSubtitle:
-          "Drop an additional CAD export or photo into public/media/autotech-automation-line.png.",
+          "Automated laser marking and inspection workstation featuring an enclosed safety hood, HMI display, E-stop console, and structural cabinet base.",
+        placeholderTitle: "Laser Marking & Inspection Station",
+        placeholderSubtitle: "Enclosed workstation with machine base and operator controls.",
+      },
+      {
+        id: "autotech-vision-gantry",
+        type: "image",
+        src: "/media/autotech-2025/autotech-vision-gantry.jpg",
+        dropPath: "public/media/autotech-2025/autotech-vision-gantry.jpg",
+        alt: "3-axis Cartesian gantry with optical vision inspection camera and linear actuators",
+        caption:
+          "3-axis Cartesian vision inspection gantry with overhead camera FOV, SMC linear actuators, cable drag chains, and precision part tray.",
+        placeholderTitle: "3-Axis Vision Inspection Gantry",
+        placeholderSubtitle: "SolidWorks assembly of Cartesian motion and vision module.",
+      },
+      {
+        id: "autotech-dual-shuttle-gantry",
+        type: "image",
+        src: "/media/autotech-2025/autotech-dual-shuttle-gantry.jpg",
+        dropPath: "public/media/autotech-2025/autotech-dual-shuttle-gantry.jpg",
+        alt: "Dual-shuttle automated assembly station with safety light curtains and jigs",
+        caption:
+          "Dual-shuttle automated gantry station equipped with safety light curtains, linear rail shuttles, and custom clamping jigs on a machined base plate.",
+        placeholderTitle: "Dual-Shuttle Automated Gantry",
+        placeholderSubtitle: "Dual linear shuttle fixtures with safety light curtains.",
       },
     ],
     gallery: [
       {
-        src: "/media/autotech-automation-line.png",
+        src: "/media/autotech-2025/autotech-laser-station-open.jpg",
         caption:
-          "Sub-assembly detail showing HMI placement, pneumatic routing, E-Box clearance, and safety gate interlocks.",
+          "Open-frame CAD view of the laser marking workstation exposing internal linear rails, precision fixture jigs, and Z-axis adjustment column.",
         type: "image",
-        alt: "Automated inspection station with HMI, E-Box, and safety gate integration",
+        alt: "Open-frame CAD view of automated laser marking workstation",
       },
       {
-        src: "/media/autotech-machine-base-cad.png",
+        src: "/media/autotech-2025/autotech-stickering-machine.jpg",
         caption:
-          "Primary credited machine base structure and modified SMC/MISUMI actuator mounting interfaces.",
+          "Automated inline stickering machine with conveyor transport, dual-reel label dispenser head, and motor-driven base cabinet.",
         type: "image",
-        alt: "SolidWorks 3D assembly of automated machine base and frame",
+        alt: "Automated inline stickering machine SolidWorks assembly",
+      },
+      {
+        src: "/media/autotech-2025/autotech-pneumatic-press-unit.jpg",
+        caption:
+          "Battery Terminal Press Unit (BTPU) — vertical pneumatic pressing cylinder, linear guide slide, safety guards, and integrated control module.",
+        type: "image",
+        alt: "Battery Terminal Press Unit SolidWorks 3D assembly",
+      },
+      {
+        src: "/media/autotech-2025/autotech-rotary-optical-jigs.jpg",
+        caption:
+          "Multi-station rotary optical inspection fixtures with precision micrometer adjustment stages and transparent protective housings.",
+        type: "image",
+        alt: "Multi-station rotary optical inspection fixtures CAD view",
+      },
+    ],
+    documents: [
+      {
+        id: "doc-btpu-000",
+        title: "BTPU-000 Main Assembly Drawing",
+        subtitle: "Battery Terminal Press Unit — 2D general assembly & tolerance callouts",
+        href: "/docs/autotech-2025/BTPU-000-Assembly-Drawing.pdf",
+        format: "PDF",
+      },
+      {
+        id: "doc-btpu-100",
+        title: "BTPU-100 Merged DFM Detail Drawings",
+        subtitle: "Part-level fabrication drawings & machining tolerances",
+        href: "/docs/autotech-2025/BTPU-100-Detail-Drawings.pdf",
+        format: "PDF",
+      },
+      {
+        id: "doc-frm-115",
+        title: "FRM-115-W2G100 Machine Base & Frame Package",
+        subtitle: "Complete structural machine base & frame DFM drawing set",
+        href: "/docs/autotech-2025/FRM-115-W2G100-Machine-Frame.pdf",
+        format: "PDF",
+      },
+      {
+        id: "doc-wod-101",
+        title: "WOD-101 Mechanical Fabrication Drawing",
+        subtitle: "Detailed mechanical component fabrication sheet",
+        href: "/docs/autotech-2025/WOD-101-Drawing.pdf",
+        format: "PDF",
+      },
+      {
+        id: "doc-f115-filter",
+        title: "F-115 Filter Sub-Assembly Drawing",
+        subtitle: "Filter unit assembly & mounting dimensions",
+        href: "/docs/autotech-2025/F-115-Filter-Drawing.pdf",
+        format: "PDF",
+      },
+      {
+        id: "doc-btpu-bom",
+        title: "Battery Terminal Press Unit — BOM (Rev 2)",
+        subtitle: "Structured procurement & fabrication Bill of Materials",
+        href: "/docs/autotech-2025/BTPU-BOM-List-Rev2.xlsx",
+        format: "XLSX",
+      },
+      {
+        id: "doc-stickering-bom",
+        title: "BGPNG250019 Stickering Machine — BOM",
+        subtitle: "Component list & vendor hardware specification sheet",
+        href: "/docs/autotech-2025/BGPNG250019-Stickering-Machine-BOM.xlsx",
+        format: "XLSX",
       },
     ],
   },
@@ -684,44 +779,92 @@ export const PROJECTS: ProjectItem[] = [
     },
     media: [
       {
-        id: "rmit-drone-photo",
+        id: "rmit-mini-drone-prototype",
         type: "image",
-        src: "/media/rmit-drone-thrust-rig.png",
-        dropPath: "public/media/rmit-drone-thrust-rig.png",
-        alt: "3D-printed drone assembly and DIY load-cell thrust testing rig",
+        src: "/media/rmit-drone/rmit-mini-drone-prototype.jpg",
+        dropPath: "public/media/rmit-drone/rmit-mini-drone-prototype.jpg",
+        alt: "Top-down view of the 3D-printed Mini Drone Prototype with custom soldered control PCB",
         caption:
-          "SolidWorks CAD airframe alongside the physical 3D-printed prototype and load-cell thrust bench.",
-        placeholderTitle: "3D-Printed Drone & Thrust Bench — Photo Slot",
-        placeholderSubtitle:
-          "Drop your CAD render or lab test photo into public/media/rmit-drone-thrust-rig.png.",
+          "Top-down view of the SolidWorks 3D-printed Mini Drone Prototype fitted with custom soldered control protoboard, tactile buttons, and quad rotors.",
+        placeholderTitle: "Mini Drone Prototype — Top-Down View",
+        placeholderSubtitle: "3D-printed quadcopter airframe and onboard control electronics.",
+      },
+      {
+        id: "rmit-physical-controller",
+        type: "image",
+        src: "/media/rmit-drone/rmit-physical-controller.jpg",
+        dropPath: "public/media/rmit-drone/rmit-physical-controller.jpg",
+        alt: "Custom physical drone controller with 16x2 LCD displaying RB DRONE WELCOME, ESP32, joystick, and throttle potentiometer",
+        caption:
+          "Physical wireless controller built around an ESP32 microcontroller, 16×2 LCD readout (“RB DRONE WELCOME!”), analog joystick, throttle potentiometer, and status LEDs.",
+        placeholderTitle: "Physical Controller — Hardware Rig",
+        placeholderSubtitle: "ESP32 breadboard controller with LCD telemetry and joystick.",
       },
       {
         id: "rmit-wifi-ui",
         type: "image",
-        src: "/media/rmit-drone-wifi-controller.png",
-        dropPath: "public/media/rmit-drone-wifi-controller.png",
-        alt: "Browser-based Wi-Fi web controller for drone testing",
+        src: "/media/rmit-drone/rmit-drone-wifi-controller.jpg",
+        dropPath: "public/media/rmit-drone/rmit-drone-wifi-controller.jpg",
+        alt: "Browser-based Wi-Fi Drone Controller interface with throttle slider, emergency stop, and joystick",
         caption:
-          "Custom HTML/CSS/JS Wi-Fi web controller built for live throttle testing and telemetry readout.",
+          "Custom HTML/CSS/JS Wi-Fi web controller featuring throttle slider control, emergency stop, and dual-axis joystick interface.",
         placeholderTitle: "Wi-Fi Web Controller Interface",
-        placeholderSubtitle:
-          "Drop a screenshot of the web controller UI into public/media/rmit-drone-wifi-controller.png.",
+        placeholderSubtitle: "Browser-based wireless throttle and joystick control panel.",
+      },
+      {
+        id: "rmit-drone-quadcopter",
+        type: "image",
+        src: "/media/rmit-drone/rmit-drone-quadcopter.jpg",
+        dropPath: "public/media/rmit-drone/rmit-drone-quadcopter.jpg",
+        alt: "Assembled quadcopter prototype with flight controller and LiPo battery",
+        caption:
+          "Full-scale quadcopter prototype assembled on the lab bench with brushless motors, propellers, flight controller, and LiPo power pack.",
+        placeholderTitle: "Quadcopter Prototype — Lab Bench",
+        placeholderSubtitle: "Assembled quadcopter airframe and propulsion system.",
       },
     ],
     gallery: [
       {
-        src: "/media/rmit-drone-wifi-controller.png",
+        src: "/media/rmit-drone/rmit-mini-drone-prototype.jpg",
         caption:
-          "Custom HTML/CSS/JS Wi-Fi web controller built for live wireless throttle testing and telemetry readout.",
+          "3D-printed Mini Drone Prototype (RecordBreakers) with custom soldered protoboard, pushbuttons, and quad-rotor airframe.",
         type: "image",
-        alt: "Browser-based Wi-Fi web controller for drone testing",
+        alt: "Top-down view of the 3D-printed Mini Drone Prototype",
       },
       {
-        src: "/media/rmit-drone-thrust-rig.png",
+        src: "/media/rmit-drone/rmit-physical-controller.jpg",
         caption:
-          "3D-printed SolidWorks airframe assembly mounted alongside the DIY load-cell static thrust rig.",
+          "Physical hardware controller featuring ESP32 wireless link, 16×2 LCD display (“RB DRONE WELCOME!”), joystick, and throttle potentiometer.",
         type: "image",
-        alt: "3D-printed drone assembly and DIY load-cell thrust testing rig",
+        alt: "Physical drone controller with LCD, ESP32, and analog joystick",
+      },
+      {
+        src: "/media/rmit-drone/rmit-drone-wifi-controller.jpg",
+        caption:
+          "Browser-based Wi-Fi Drone Controller built in HTML, CSS, and JavaScript with live slider throttle, joystick, and emergency stop.",
+        type: "image",
+        alt: "Browser-based Wi-Fi Drone Controller interface",
+      },
+      {
+        src: "/media/rmit-drone/rmit-drone-showcase-bench.jpg",
+        caption:
+          "RMIT Vietnam Showcase (RecordBreakers) exhibition booth with the 3D-printed drone and physical breadboard telemetry controller.",
+        type: "image",
+        alt: "RMIT Showcase exhibition bench",
+      },
+      {
+        src: "/media/rmit-drone/rmit-drone-3d-airframe.jpg",
+        caption:
+          "Close-up of the SolidWorks 3D-printed quadcopter airframe fitted with custom stacked microcontroller and power distribution PCBs.",
+        type: "image",
+        alt: "Close-up of 3D-printed quadcopter airframe and stacked PCB",
+      },
+      {
+        src: "/media/rmit-drone/rmit-drone-quadcopter.jpg",
+        caption:
+          "Quadcopter hardware test build prior to static thrust calibration and wireless flight-control verification.",
+        type: "image",
+        alt: "Assembled quadcopter prototype on test bench",
       },
     ],
   },
@@ -889,45 +1032,15 @@ export const PROJECTS: ProjectItem[] = [
     },
     media: [
       {
-        id: "abb-path-video",
-        type: "video",
-        src: "/media/autotech-abb-robotmaster.mp4",
-        dropPath: "public/media/autotech-abb-robotmaster.mp4",
-        alt: "6-DOF ABB deburring robot trajectory simulation in Robotmaster",
-        caption:
-          "Optimized 6-DOF ABB deburring path simulation demonstrating smoother joint transitions and 25% cycle efficiency gain.",
-        placeholderTitle: "6-DOF ABB Path Simulation — Video Slot",
-        placeholderSubtitle:
-          "Drop your Robotmaster / RobotStudio recording into public/media/autotech-abb-robotmaster.mp4.",
-        poster: "/media/autotech-abb-robotstudio.png",
-      },
-      {
-        id: "abb-studio-img",
+        id: "abb-team-cell",
         type: "image",
-        src: "/media/autotech-abb-robotstudio.png",
-        dropPath: "public/media/autotech-abb-robotstudio.png",
-        alt: "ABB RobotStudio and EPSON RC TCP debugging workspace",
+        src: "/media/autotech-2023/autotech-2023-team-cell.jpg",
+        dropPath: "public/media/autotech-2023/autotech-2023-team-cell.jpg",
+        alt: "Autotech Machinery project development team in front of the 6-DOF industrial robotic cell",
         caption:
-          "TCP calibration, end-effector alignment, and coordinate frame verification inside ABB RobotStudio / EPSON RC.",
-        placeholderTitle: "ABB RobotStudio & EPSON RC Debugging",
-        placeholderSubtitle:
-          "Drop a simulation screenshot or AUTOTECH certificate preview into public/media/autotech-abb-robotstudio.png.",
-      },
-    ],
-    gallery: [
-      {
-        src: "/media/autotech-abb-robotstudio.png",
-        caption:
-          "TCP calibration, end-effector alignment, and coordinate frame verification inside ABB RobotStudio & EPSON RC.",
-        type: "image",
-        alt: "ABB RobotStudio and EPSON RC TCP debugging workspace",
-      },
-      {
-        src: "/media/autotech-abb-robotmaster.mp4",
-        caption:
-          "6-DOF ABB deburring trajectory clip demonstrating the +25% Robotmaster efficiency improvement.",
-        type: "video",
-        poster: "/media/autotech-abb-robotstudio.png",
+          "Project development team on the Autotech Machinery factory floor in front of the 6-DOF industrial robotic deburring cell.",
+        placeholderTitle: "Autotech 2023 — 6-DOF Robotic Cell & Team",
+        placeholderSubtitle: "Factory floor integration at Autotech Machinery (Bac Ninh).",
       },
     ],
   },

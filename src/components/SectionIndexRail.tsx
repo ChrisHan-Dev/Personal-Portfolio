@@ -74,7 +74,7 @@ export function SectionIndexRail() {
       className="fixed left-5 top-1/2 z-30 hidden -translate-y-1/2 lg:flex xl:left-8"
     >
       <nav className="relative flex flex-col border-l border-[#262626] pl-4">
-        <p className="mb-3 hidden text-[10px] xl:block uppercase tracking-[0.2em] text-[#737373]">
+        <p className="mb-3 hidden text-[14px] xl:block uppercase tracking-[0.2em] text-[#737373]">
           Index
         </p>
 
@@ -101,7 +101,7 @@ export function SectionIndexRail() {
                   href={`#${item.id}`}
                   onClick={(e) => handleJump(e, item.id)}
                   aria-current={isActive ? "location" : undefined}
-                  className={`group flex items-baseline gap-2.5 text-[11px] uppercase tracking-[0.16em] transition-colors ${
+                  className={`group flex items-baseline gap-2.5 text-[15px] uppercase tracking-[0.16em] transition-colors ${
                     isActive
                       ? "text-[#FFFFFF]"
                       : "text-[#737373] hover:text-[#D4D4D4]"

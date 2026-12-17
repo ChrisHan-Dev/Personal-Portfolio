@@ -64,7 +64,7 @@ function PortraitFrame() {
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-3 -right-3 h-full w-full border border-neutral-800"
       />
-      <figcaption className="tabular-nums-editorial mt-5 flex justify-between text-[10px] uppercase tracking-[0.22em] text-neutral-500">
+      <figcaption className="tabular-nums-editorial mt-5 flex justify-between text-[14px] uppercase tracking-[0.22em] text-neutral-500">
         <span>Fig. 01</span>
         <span>Han To Phong · HCMC</span>
       </figcaption>
@@ -89,7 +89,7 @@ export function HeroIntro() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="tabular-nums-editorial mb-4 text-[11px] uppercase tracking-[0.22em] text-[#A3A3A3]">
+          <p className="tabular-nums-editorial mb-4 text-[15px] uppercase tracking-[0.22em] text-[#A3A3A3]">
             01 / Editorial Engineering Dossier
           </p>
 

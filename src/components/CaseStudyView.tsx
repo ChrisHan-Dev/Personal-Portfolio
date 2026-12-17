@@ -8,6 +8,9 @@ import {
   ArrowRight,
   ArrowUpRight,
   Calendar,
+  Download,
+  FileSpreadsheet,
+  FileText,
   Film,
   FolderInput,
   ImageIcon,
@@ -90,7 +93,7 @@ function GalleryCard({
             />
 
             <div className="relative z-10 flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 border border-[#525252] bg-[#0A0A0A]/95 px-2 py-0.5 text-[10px] uppercase tracking-[0.16em] text-[#FFFFFF]">
+              <span className="inline-flex items-center gap-1.5 border border-[#525252] bg-[#0A0A0A]/95 px-2 py-0.5 text-[14px] uppercase tracking-[0.16em] text-[#FFFFFF]">
                 {item.type === "video" ? (
                   <>
                     <Film className="h-3 w-3" aria-hidden="true" />
@@ -99,12 +102,12 @@ function GalleryCard({
                 ) : (
                   <>
                     <ImageIcon className="h-3 w-3" aria-hidden="true" />
-                    <span>Plate {plateNumber}</span>
+                    <span>Figure {plateNumber}</span>
                   </>
                 )}
               </span>
 
-              <span className="border border-[#262626] bg-[#0A0A0A]/95 px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-[#A3A3A3]">
+              <span className="border border-[#262626] bg-[#0A0A0A]/95 px-2 py-0.5 text-[14px] uppercase tracking-[0.14em] text-[#A3A3A3]">
                 Gallery Slot
               </span>
             </div>
@@ -118,10 +121,10 @@ function GalleryCard({
                 )}
               </span>
               <div className="min-w-0">
-                <p className="text-[10px] uppercase tracking-[0.14em] text-[#A3A3A3]">
+                <p className="text-[14px] uppercase tracking-[0.14em] text-[#A3A3A3]">
                   Drop media file at
                 </p>
-                <code className="block truncate font-mono text-[11px] text-[#FFFFFF]">
+                <code className="block truncate font-mono text-[15px] text-[#FFFFFF]">
                   {dropPath}
                 </code>
               </div>
@@ -134,7 +137,7 @@ function GalleryCard({
         <p className="text-xs italic leading-relaxed text-[#A3A3A3]">
           {item.caption}
         </p>
-        <span className="tabular-nums-editorial shrink-0 text-[10px] uppercase tracking-[0.16em] text-[#737373]">
+        <span className="tabular-nums-editorial shrink-0 text-[14px] uppercase tracking-[0.16em] text-[#737373]">
           {item.type === "video" ? "MP4" : "FIG"} {plateNumber}
         </span>
       </figcaption>
@@ -208,7 +211,7 @@ export function CaseStudyView({
               aria-hidden="true"
             />
 
-            <span className="tabular-nums-editorial hidden text-[11px] uppercase tracking-[0.18em] text-[#A3A3A3] sm:inline-block">
+            <span className="tabular-nums-editorial hidden text-[15px] uppercase tracking-[0.18em] text-[#A3A3A3] sm:inline-block">
               Dossier {project.index} / {String(PROJECTS.length).padStart(2, "0")}
             </span>
           </div>
@@ -240,7 +243,7 @@ export function CaseStudyView({
           className="border-b border-[#262626] pb-10"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="tabular-nums-editorial text-[11px] uppercase tracking-[0.2em] text-[#A3A3A3]">
+            <p className="tabular-nums-editorial text-[15px] uppercase tracking-[0.2em] text-[#A3A3A3]">
               {project.index} / {project.category.toUpperCase()} · {project.year}
             </p>
 
@@ -314,7 +317,7 @@ export function CaseStudyView({
           className="border-b border-[#262626] py-12"
         >
           <div className="mb-4 flex items-center justify-between gap-2">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#A3A3A3]">
+            <p className="text-[15px] uppercase tracking-[0.2em] text-[#A3A3A3]">
               Primary Visual Showcase
             </p>
             {project.highlightNote ? (
@@ -334,7 +337,7 @@ export function CaseStudyView({
         {/* Deep-Dive Breakdown: Challenge -> Engineering Approach -> Solution -> Measurable Impact */}
         <section className="border-b border-[#262626] py-14">
           <div className="mb-8">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#A3A3A3]">
+            <p className="text-[15px] uppercase tracking-[0.2em] text-[#A3A3A3]">
               Engineering Breakdown
             </p>
             <h2 className="mt-2 text-2xl font-normal tracking-tight text-[#FFFFFF] sm:text-3xl">
@@ -357,14 +360,14 @@ export function CaseStudyView({
                 }`}
               >
                 <p
-                  className={`tabular-nums-editorial text-[11px] uppercase tracking-[0.18em] ${
+                  className={`tabular-nums-editorial text-[15px] uppercase tracking-[0.18em] ${
                     stage.highlight ? "text-[#FFFFFF]" : "text-[#A3A3A3]"
                   }`}
                 >
                   {stage.code} · {stage.label}
                 </p>
                 <p
-                  className={`mt-3 text-sm leading-relaxed sm:text-[15px] ${
+                  className={`mt-3 text-sm leading-relaxed sm:text-[19px] ${
                     stage.highlight ? "text-[#FFFFFF]" : "text-[#D4D4D4]"
                   }`}
                 >
@@ -385,7 +388,7 @@ export function CaseStudyView({
             className="border-b border-[#262626] py-14"
           >
             <div className="mb-6">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#A3A3A3]">
+              <p className="text-[15px] uppercase tracking-[0.2em] text-[#A3A3A3]">
                 Before vs. After Benchmark
               </p>
               <h2 className="mt-2 text-2xl font-normal tracking-tight text-[#FFFFFF] sm:text-3xl">
@@ -405,7 +408,7 @@ export function CaseStudyView({
           <section className="border-b border-[#262626] py-14">
             <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
               <div>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-[#A3A3A3]">
+                <p className="text-[15px] uppercase tracking-[0.2em] text-[#A3A3A3]">
                   Project Media Archive
                 </p>
                 <h2 className="mt-2 text-2xl font-normal tracking-tight text-[#FFFFFF] sm:text-3xl">
@@ -413,7 +416,8 @@ export function CaseStudyView({
                 </h2>
               </div>
               <p className="tabular-nums-editorial text-xs uppercase tracking-[0.14em] text-[#A3A3A3]">
-                {String(project.gallery.length).padStart(2, "0")} Plates
+                {String(project.gallery.length).padStart(2, "0")}{" "}
+                {project.gallery.length === 1 ? "Figure" : "Figures"}
               </p>
             </div>
 
@@ -431,12 +435,82 @@ export function CaseStudyView({
           </section>
         ) : null}
 
+        {/* Optional Engineering Deliverables (DFM PDFs & BOM Sheets) */}
+        {project.documents && project.documents.length > 0 ? (
+          <section className="border-b border-[#262626] py-14">
+            <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-[15px] uppercase tracking-[0.2em] text-[#A3A3A3]">
+                  Engineering Deliverables
+                </p>
+                <h2 className="mt-2 text-2xl font-normal tracking-tight text-[#FFFFFF] sm:text-3xl">
+                  DFM Drawings &amp; Bill of Materials
+                </h2>
+              </div>
+              <p className="tabular-nums-editorial text-xs uppercase tracking-[0.14em] text-[#A3A3A3]">
+                {String(project.documents.length).padStart(2, "0")} Files
+              </p>
+            </div>
+
+            <div className="divide-y divide-neutral-800 border-y border-neutral-800">
+              {project.documents.map((doc) => {
+                const isPdf = doc.format === "PDF";
+                return (
+                  <a
+                    key={doc.id}
+                    href={doc.href}
+                    target={isPdf ? "_blank" : undefined}
+                    rel={isPdf ? "noopener noreferrer" : undefined}
+                    download={!isPdf ? true : undefined}
+                    className="group flex items-center justify-between gap-4 py-4 transition-colors hover:bg-[#121212] sm:px-3"
+                  >
+                    <div className="flex min-w-0 items-center gap-3.5">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-neutral-800 bg-[#0F0F0F] text-neutral-300 transition-colors group-hover:border-white group-hover:text-white">
+                        {isPdf ? (
+                          <FileText className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />
+                        )}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium text-[#FFFFFF]">
+                          {doc.title}
+                        </p>
+                        <p className="mt-0.5 truncate text-xs text-[#A3A3A3]">
+                          {doc.subtitle}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-3">
+                      <span className="tabular-nums-editorial border border-neutral-800 px-2 py-0.5 text-[14px] uppercase tracking-[0.16em] text-[#A3A3A3]">
+                        {doc.format}
+                      </span>
+                      {isPdf ? (
+                        <ArrowUpRight
+                          className="h-4 w-4 text-neutral-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <Download
+                          className="h-4 w-4 text-neutral-400 transition-transform duration-200 group-hover:translate-y-0.5 group-hover:text-white"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        ) : null}
+
         {/* Bottom Navigation: External Link + Next Project */}
         <section className="pt-14">
           {project.externalLink ? (
             <div className="mb-12 flex flex-col items-start justify-between gap-4 border-b border-neutral-800 pb-10 sm:flex-row sm:items-center">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.18em] text-[#A3A3A3]">
+                <p className="text-[14px] uppercase tracking-[0.18em] text-[#A3A3A3]">
                   External Publication
                 </p>
                 <p className="mt-1 text-lg text-[#FFFFFF]">
@@ -461,7 +535,7 @@ export function CaseStudyView({
           >
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
               <div className="min-w-0">
-                <p className="tabular-nums-editorial text-[11px] uppercase tracking-[0.2em] text-[#A3A3A3]">
+                <p className="tabular-nums-editorial text-[15px] uppercase tracking-[0.2em] text-[#A3A3A3]">
                   Next Project · {nextProject.index} /{" "}
                   {nextProject.category.toUpperCase()} · {nextProject.year}
                 </p>

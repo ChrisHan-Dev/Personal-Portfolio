@@ -48,7 +48,7 @@ export function ContactFooter() {
           {/* Left Open Editorial Statement (No Container Box) */}
           <div className="flex flex-col justify-between lg:col-span-6">
             <div>
-              <p className="tabular-nums-editorial text-[11px] uppercase tracking-[0.2em] text-[#A3A3A3]">
+              <p className="tabular-nums-editorial text-[15px] uppercase tracking-[0.2em] text-[#A3A3A3]">
                 05 / Contact
               </p>
               <h2 className="mt-3 text-3xl font-normal leading-tight text-[#FFFFFF] sm:text-4xl">
@@ -77,7 +77,7 @@ export function ContactFooter() {
                   aria-hidden="true"
                 />
                 <div className="min-w-0">
-                  <p className="text-[10px] uppercase tracking-[0.16em] text-[#A3A3A3]">
+                  <p className="text-[14px] uppercase tracking-[0.16em] text-[#A3A3A3]">
                     Email
                   </p>
                   <a
@@ -94,7 +94,7 @@ export function ContactFooter() {
                 whileHover={{ y: -1, borderColor: "#FFFFFF" }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => handleCopy(PROFILE.email, "email")}
-                className={`inline-flex min-w-[126px] shrink-0 items-center justify-center gap-1.5 rounded-[2px] border px-3.5 py-2 text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                className={`inline-flex min-w-[126px] shrink-0 items-center justify-center gap-1.5 rounded-[2px] border px-3.5 py-2 text-[15px] uppercase tracking-[0.14em] transition-colors ${
                   copiedField === "email"
                     ? "border-[#FFFFFF] bg-[#FFFFFF] font-semibold text-[#171717]"
                     : "border-neutral-700 bg-transparent text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#171717]"
@@ -138,7 +138,7 @@ export function ContactFooter() {
                   aria-hidden="true"
                 />
                 <div className="min-w-0">
-                  <p className="text-[10px] uppercase tracking-[0.16em] text-[#A3A3A3]">
+                  <p className="text-[14px] uppercase tracking-[0.16em] text-[#A3A3A3]">
                     Phone
                   </p>
                   <a
@@ -155,7 +155,7 @@ export function ContactFooter() {
                 whileHover={{ y: -1, borderColor: "#FFFFFF" }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => handleCopy(PROFILE.phone, "phone")}
-                className={`inline-flex min-w-[126px] shrink-0 items-center justify-center gap-1.5 rounded-[2px] border px-3.5 py-2 text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                className={`inline-flex min-w-[126px] shrink-0 items-center justify-center gap-1.5 rounded-[2px] border px-3.5 py-2 text-[15px] uppercase tracking-[0.14em] transition-colors ${
                   copiedField === "phone"
                     ? "border-[#FFFFFF] bg-[#FFFFFF] font-semibold text-[#171717]"
                     : "border-neutral-700 bg-transparent text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#171717]"
@@ -199,7 +199,7 @@ export function ContactFooter() {
                 rel="noopener noreferrer"
                 whileHover={{ y: -1, borderColor: "#FFFFFF" }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-neutral-700 bg-transparent px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] text-[#FFFFFF] transition-colors hover:bg-[#FFFFFF] hover:text-[#171717]"
+                className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-neutral-700 bg-transparent px-4 py-2.5 text-[15px] uppercase tracking-[0.14em] text-[#FFFFFF] transition-colors hover:bg-[#FFFFFF] hover:text-[#171717]"
               >
                 <LinkedInIcon className="h-3.5 w-3.5" />
                 <span>LinkedIn</span>
@@ -212,7 +212,7 @@ export function ContactFooter() {
                 rel="noopener noreferrer"
                 whileHover={{ y: -1, borderColor: "#FFFFFF" }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-neutral-700 bg-transparent px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] text-[#FFFFFF] transition-colors hover:bg-[#FFFFFF] hover:text-[#171717]"
+                className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-neutral-700 bg-transparent px-4 py-2.5 text-[15px] uppercase tracking-[0.14em] text-[#FFFFFF] transition-colors hover:bg-[#FFFFFF] hover:text-[#171717]"
               >
                 <GitHubIcon className="h-3.5 w-3.5" />
                 <span>GitHub</span>
@@ -224,7 +224,7 @@ export function ContactFooter() {
                 download={PROFILE.cvFileName}
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#171717] transition-colors hover:bg-[#E5E5E5]"
+                className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-2.5 text-[15px] font-semibold uppercase tracking-[0.14em] text-[#171717] transition-colors hover:bg-[#E5E5E5]"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Download CV</span>
