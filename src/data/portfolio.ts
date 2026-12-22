@@ -62,12 +62,17 @@ export interface ProjectDeepDive {
   measurableImpact: string;
 }
 
-export interface ProjectDocument {
-  id: string;
+export interface ProjectDocumentationItem {
+  code: string;
   title: string;
-  subtitle: string;
-  href: string;
-  format: "PDF" | "XLSX";
+  detail: string;
+}
+
+export interface ProjectDocumentationSummary {
+  eyebrow: string;
+  title: string;
+  items: ProjectDocumentationItem[];
+  ndaNote?: string;
 }
 
 export interface ProjectItem {
@@ -99,7 +104,7 @@ export interface ProjectItem {
   };
   media: MediaAsset[];
   gallery?: ProjectGalleryItem[];
-  documents?: ProjectDocument[];
+  documentationSummary?: ProjectDocumentationSummary;
 }
 
 export interface SymboticLevel {
@@ -487,12 +492,12 @@ export const PROJECTS: ProjectItem[] = [
         type: "video",
         src: "/media/ros2-gazebo-sim-demo.mp4",
         dropPath: "public/media/ros2-gazebo-sim-demo.mp4",
-        alt: "ROS 2 and Gazebo factory robot simulation demo recording",
+        alt: "ROS 2 and Gazebo factory robot simulation pipeline diagram",
         caption:
-          "Recorded ROS 2 / Gazebo simulation run demonstrating warehouse bot recovery paths and clearance checks.",
-        placeholderTitle: "ROS 2 & Gazebo Factory Replica — Video Demo Slot",
+          "ROS 2 & Gazebo simulation pipeline illustrating URDF world modeling, topic graph orchestration, kinematics control loop, and SOP telemetry validation.",
+        placeholderTitle: "ROS 2 & Gazebo Simulation Pipeline",
         placeholderSubtitle:
-          "Drop your recorded MP4 walkthrough into public/media/ros2-gazebo-sim-demo.mp4 to enable native playback.",
+          "URDF / Gazebo world → ROS 2 topic graph → kinematics control loop → SOP validation.",
         poster: "/media/ros2-gazebo-sim-overview.png",
       },
       {
@@ -505,7 +510,7 @@ export const PROJECTS: ProjectItem[] = [
           "Simulated warehouse cell geometry and robot kinematic state view used in the onboarding guide.",
         placeholderTitle: "Simulation Deck & Telemetry Snapshot",
         placeholderSubtitle:
-          "Drop a PNG/JPG screenshot into public/media/ros2-gazebo-sim-overview.png to display here.",
+          "Simulated warehouse geometry and robot kinematic verification.",
       },
     ],
     gallery: [
@@ -663,9 +668,9 @@ export const PROJECTS: ProjectItem[] = [
       {
         src: "/media/autotech-2025/autotech-pneumatic-press-unit.jpg",
         caption:
-          "Battery Terminal Press Unit (BTPU) — vertical pneumatic pressing cylinder, linear guide slide, safety guards, and integrated control module.",
+          "Vertical Pneumatic Press Unit — linear guide slide, pressing cylinder assembly, protective guarding, and integrated control module.",
         type: "image",
-        alt: "Battery Terminal Press Unit SolidWorks 3D assembly",
+        alt: "Vertical Pneumatic Press Unit SolidWorks 3D assembly",
       },
       {
         src: "/media/autotech-2025/autotech-rotary-optical-jigs.jpg",
@@ -675,57 +680,38 @@ export const PROJECTS: ProjectItem[] = [
         alt: "Multi-station rotary optical inspection fixtures CAD view",
       },
     ],
-    documents: [
-      {
-        id: "doc-btpu-000",
-        title: "BTPU-000 Main Assembly Drawing",
-        subtitle: "Battery Terminal Press Unit — 2D general assembly & tolerance callouts",
-        href: "/docs/autotech-2025/BTPU-000-Assembly-Drawing.pdf",
-        format: "PDF",
-      },
-      {
-        id: "doc-btpu-100",
-        title: "BTPU-100 Merged DFM Detail Drawings",
-        subtitle: "Part-level fabrication drawings & machining tolerances",
-        href: "/docs/autotech-2025/BTPU-100-Detail-Drawings.pdf",
-        format: "PDF",
-      },
-      {
-        id: "doc-frm-115",
-        title: "FRM-115-W2G100 Machine Base & Frame Package",
-        subtitle: "Complete structural machine base & frame DFM drawing set",
-        href: "/docs/autotech-2025/FRM-115-W2G100-Machine-Frame.pdf",
-        format: "PDF",
-      },
-      {
-        id: "doc-wod-101",
-        title: "WOD-101 Mechanical Fabrication Drawing",
-        subtitle: "Detailed mechanical component fabrication sheet",
-        href: "/docs/autotech-2025/WOD-101-Drawing.pdf",
-        format: "PDF",
-      },
-      {
-        id: "doc-f115-filter",
-        title: "F-115 Filter Sub-Assembly Drawing",
-        subtitle: "Filter unit assembly & mounting dimensions",
-        href: "/docs/autotech-2025/F-115-Filter-Drawing.pdf",
-        format: "PDF",
-      },
-      {
-        id: "doc-btpu-bom",
-        title: "Battery Terminal Press Unit — BOM (Rev 2)",
-        subtitle: "Structured procurement & fabrication Bill of Materials",
-        href: "/docs/autotech-2025/BTPU-BOM-List-Rev2.xlsx",
-        format: "XLSX",
-      },
-      {
-        id: "doc-stickering-bom",
-        title: "BGPNG250019 Stickering Machine — BOM",
-        subtitle: "Component list & vendor hardware specification sheet",
-        href: "/docs/autotech-2025/BGPNG250019-Stickering-Machine-BOM.xlsx",
-        format: "XLSX",
-      },
-    ],
+    documentationSummary: {
+      eyebrow: "Engineering Deliverables",
+      title: "Engineering Documentation & DFM Summary",
+      items: [
+        {
+          code: "01",
+          title: "GD&T & Tolerance Discipline",
+          detail:
+            "Established machining datums, dowel-pin alignment tolerances, flatness/perpendicularity callouts, and clearance stack-ups across structural bases and precision fixtures.",
+        },
+        {
+          code: "02",
+          title: "Design for Manufacturing (DFM)",
+          detail:
+            "Applied machining-friendly plate thicknesses, tool-clearance chamfers, fastener standardization, and serviceable guard access to reduce fabrication cost and rework.",
+        },
+        {
+          code: "03",
+          title: "Modular Sub-Assembly Architecture",
+          detail:
+            "Organized top-down SolidWorks assemblies isolating welded machine bases, linear gantries, pneumatic press stations, HMI consoles, E-Boxes, and safety interlocks.",
+        },
+        {
+          code: "04",
+          title: "Structured Procurement BOM Workflow",
+          detail:
+            "Compiled hierarchical multi-level Bills of Materials separating custom-machined components from adapted SMC and MISUMI catalog parts for purchasing handoff.",
+        },
+      ],
+      ndaNote:
+        "Detailed DFM drawings, STEP assemblies, and supplier BOMs are omitted due to NDA.",
+    },
   },
   {
     id: "rmit-drone-rig",
@@ -916,46 +902,49 @@ export const PROJECTS: ProjectItem[] = [
     schematicVariant: "metaverse-3d",
     media: [
       {
-        id: "hpt-blender-scene",
+        id: "hpt-system-architecture",
         type: "image",
         src: "/media/hpt-metaverse-blender.png",
         dropPath: "public/media/hpt-metaverse-blender.png",
-        alt: "Blender 3D multi-user virtual environment scene",
+        alt: "System architecture diagram of the 3D Metaverse client viewport, API/auth layer, and admin portal",
         caption:
-          "3D architectural environment authored in Blender and served inside the live multi-user web platform.",
-        placeholderTitle: "Blender 3D Metaverse Environment — Render Slot",
+          "System architecture overview connecting the browser-based Blender/ReactJS 3D viewport, real-time API & authentication layer, and hand-coded admin portal.",
+        placeholderTitle: "3D Metaverse & Admin Portal — System Architecture",
         placeholderSubtitle:
-          "Drop your Blender viewport or live 3D capture into public/media/hpt-metaverse-blender.png.",
-      },
-      {
-        id: "hpt-admin-portal",
-        type: "image",
-        src: "/media/hpt-admin-dashboard.png",
-        dropPath: "public/media/hpt-admin-dashboard.png",
-        alt: "Live chat and admin dashboard web portal",
-        caption:
-          "Hand-coded live chat and administration portal built with HTML, CSS, basic TypeScript, and Java.",
-        placeholderTitle: "Admin Dashboard & Live Chat UI",
-        placeholderSubtitle:
-          "Drop a portal screenshot into public/media/hpt-admin-dashboard.png.",
+          "System architecture overview — internal client assets omitted.",
       },
     ],
-    gallery: [
-      {
-        src: "/media/hpt-admin-dashboard.png",
-        caption:
-          "Hand-coded live chat and administration portal built with HTML, CSS, basic TypeScript, and Java.",
-        type: "image",
-        alt: "Live chat and admin dashboard web portal",
-      },
-      {
-        src: "/media/hpt-metaverse-blender.png",
-        caption:
-          "Real-time optimized Blender 3D architectural environment deployed on the live multi-user server.",
-        type: "image",
-        alt: "Blender 3D multi-user virtual environment scene",
-      },
-    ],
+    documentationSummary: {
+      eyebrow: "System Architecture",
+      title: "Three-Tier Multi-User 3D & Portal Architecture",
+      items: [
+        {
+          code: "01",
+          title: "Client 3D Viewport & Spatial Scene",
+          detail:
+            "Modeled and decimated architectural Blender scenes with balanced polygon budgets for smooth multi-user browser navigation via light ReactJS integration.",
+        },
+        {
+          code: "02",
+          title: "API, Auth & Session Layer",
+          detail:
+            "Bridged client sessions, role-scoped permissions, and real-time room state messaging between concurrent 3D viewers and backend Java/TypeScript services.",
+        },
+        {
+          code: "03",
+          title: "Admin Portal & Asset Management",
+          detail:
+            "Structured an administrative dashboard to manage room assets, operator roles, and active moderation queues without interrupting live multi-user sessions.",
+        },
+        {
+          code: "04",
+          title: "Hand-Coded Chat & Frontend Runtime",
+          detail:
+            "Authored the live chat interface and administrative controls manually in HTML, CSS, basic TypeScript, and Java without AI coding assistance.",
+        },
+      ],
+      ndaNote: "System architecture overview — internal client assets omitted.",
+    },
   },
   {
     id: "autotech-abb-robot",
@@ -968,65 +957,65 @@ export const PROJECTS: ProjectItem[] = [
     role: "Project Development Intern",
     timeline: "Mar 2023 – May 2023",
     location: "Bac Ninh, Vietnam",
-    metricBadge: "25% Efficiency Gain",
-    highlightNote: "AUTOTECH Certified · First Prototype Tester",
+    metricBadge: "+25% Cycle Efficiency",
+    highlightNote: "Offline Programming · AUTOTECH Certified",
     brief:
-      "Offline 6-DOF ABB deburring paths suffered from suboptimal joint transitions and recurring TCP/coordinate misalignments on prototype cells. As first prototype tester for Autotech’s proprietary Robotmaster app, validated trajectories and debugged ABB RobotStudio & EPSON RC cells to unlock a 25% efficiency gain.",
+      "Manual offline teaching for 6-DOF ABB deburring cells introduced wrist-orientation stalls, cycle overhead, and recurring TCP frame drift between simulation and shop-floor hardware. As first prototype tester on Autotech’s proprietary Robotmaster workflow, tuned collision-free trajectories and calibrated ABB RobotStudio and EPSON RC cells to verify a 25% cycle efficiency gain.",
     highlights: [
-      "Verified 25% efficiency gain on 6-DOF ABB deburring trajectories as first prototype tester.",
-      "Calibrated TCP, end-effectors, and coordinate frames in ABB RobotStudio & EPSON RC — AUTOTECH Certified.",
+      "Verified +25% cycle efficiency on 6-DOF ABB deburring paths via offline-to-cell trajectory refinement.",
+      "Standardized TCP, end-effector offset, and work-object calibration across ABB RobotStudio & EPSON RC.",
     ],
     summary:
-      "Boosted 6-DOF ABB deburring robot efficiency by 25% as first tester on Autotech’s proprietary Robotmaster application, alongside ABB RobotStudio & EPSON RC TCP/coordinate debugging.",
+      "End-to-end offline programming and trajectory optimization for 6-DOF ABB deburring cells—validating Autotech’s proprietary Robotmaster pipeline and calibrating TCP/coordinate transforms across ABB RobotStudio and EPSON RC for a verified 25% efficiency gain.",
     problem:
-      "Conventional offline path programming for 6-DOF ABB deburring trajectories produced inefficient joint transitions and recurring TCP/coordinate frame mismatches on live industrial prototypes.",
+      "Baseline offline programming for 6-DOF ABB deburring paths produced jerky wrist transitions along contoured edges, unnecessary air-cut travel, and recurring TCP/work-object misalignment when deploying programs to physical cells.",
     action:
-      "Served as first prototype tester validating and refining Autotech’s proprietary Robotmaster path-generation app, while debugging ABB RobotStudio and EPSON RC cells across TCP calibration, end-effectors, and coordinate systems.",
+      "Served as first hands-on prototype tester for Autotech’s proprietary Robotmaster path-generation tool, iterating on approach vectors, wrist orientation smoothing, and offline-to-live TCP and base-frame calibration in ABB RobotStudio and EPSON RC.",
     impact:
-      "Achieved a verified +25% efficiency gain on 6-DOF ABB deburring trajectories, accelerated internal tool validation, and earned the official AUTOTECH Certification.",
+      "Delivered a verified +25% cycle efficiency improvement on 6-DOF ABB deburring runs, shortened offline-to-cell commissioning loops, and earned the official AUTOTECH Certification.",
     deepDive: {
       challenge:
-        "Conventional offline programming for 6-DOF ABB deburring robots produced jerky wrist transitions along complex part contours and recurring TCP or base-coordinate mismatches when transferring programs to live prototypes.",
+        "Complex part contours on 6-DOF ABB deburring prototypes caused abrupt joint reversals, near-singularity slowdowns, and coordinate drift whenever offline-generated programs were transferred from simulation to the physical cell.",
       approach:
-        "Acted as the first hands-on prototype tester for Autotech’s proprietary Robotmaster path-generation application, systematically benchmarking generated trajectories against baseline cycles while auditing cell kinematics in ABB RobotStudio and EPSON RC.",
+        "Owned first-article validation of Autotech’s proprietary Robotmaster path-generation workflow, systematically profiling baseline cycle times against tuned tool orientations while auditing end-effector kinematics in ABB RobotStudio and EPSON RC.",
       solution:
-        "Refined Robotmaster path parameters for smoother 6-DOF joint motion and resolved TCP calibration, end-effector mounting offsets, and coordinate system alignment issues across ABB and EPSON industrial cells.",
+        "Refined contour entry/exit paths, minimized redundant joint reconfigurations, and locked down repeatable TCP calibration, end-effector mounting offsets, and work-object coordinate alignment across ABB and EPSON cells.",
       measurableImpact:
-        "Unlocked a verified 25% efficiency gain on 6-DOF ABB deburring cycles, accelerated internal validation of the proprietary Robotmaster workflow, and earned the official AUTOTECH Certification.",
+        "Verified a 25% efficiency lift on 6-DOF ABB deburring cycles, validated Autotech’s internal Robotmaster pipeline for downstream engineering teams, and earned the official AUTOTECH Certification.",
     },
     tags: [
       "ABB RobotStudio",
       "Robotmaster",
       "EPSON RC",
       "6-DOF Path Planning",
-      "TCP & End-Effector",
-      "AUTOTECH Certified",
+      "Offline Programming",
+      "TCP Calibration",
     ],
     schematicVariant: "abb-robot",
     impactToggle: {
-      title: "6-DOF ABB Deburring Trajectory Benchmark",
+      title: "6-DOF ABB Deburring Cycle & Offline Workflow",
       before: {
-        tabLabel: "Before: Baseline Path (20%)",
-        headline: "Unoptimized offline paths & TCP frame drift",
-        metric: "Baseline Trajectory",
+        tabLabel: "Before: Baseline Path Teaching",
+        headline: "Wrist reversals, air-cut overhead & TCP frame drift",
+        metric: "Baseline Cycle",
         summary:
-          "Manual path teaching and uncalibrated coordinate transforms left 20–25% cycle throughput on the table during prototype deburring runs.",
+          "Unoptimized offline waypoints and uncalibrated coordinate frames introduced joint slowdowns and repeated cell touch-ups before stable deburring runs.",
         bullets: [
-          "Suboptimal 6-DOF wrist orientation transitions along complex contours",
-          "Recurring TCP and end-effector alignment errors in RobotStudio / EPSON RC",
-          "Slower iteration loop before proprietary Robotmaster validation",
+          "Abrupt 6-DOF wrist orientation flips along contoured deburring edges",
+          "Recurring TCP and work-object alignment drift in RobotStudio & EPSON RC",
+          "Lengthy offline-to-cell trial iterations before prototype sign-off",
         ],
       },
       after: {
-        tabLabel: "After: +25% Robotmaster Path",
-        headline: "Validated Robotmaster trajectories & calibrated TCP frames",
-        metric: "+25% Robot Efficiency",
+        tabLabel: "After: +25% Optimized Workflow",
+        headline: "Smoothed Robotmaster paths & locked TCP calibration",
+        metric: "+25% Cycle Efficiency",
         summary:
-          "First-tester validation of Autotech’s proprietary Robotmaster app paired with clean TCP/coordinate debugging unlocked a 25% efficiency lift.",
+          "First-tester validation of Autotech’s proprietary Robotmaster workflow paired with disciplined TCP/base-frame calibration unlocked a verified 25% cycle lift.",
         bullets: [
-          "Verified +25% efficiency improvement on 6-DOF ABB deburring cycles",
-          "Clean TCP calibration & end-effector alignment across ABB & EPSON RC",
-          "Awarded official AUTOTECH Certification on prototype delivery",
+          "Verified +25% efficiency gain on live 6-DOF ABB deburring cycles",
+          "Repeatable TCP & end-effector calibration across ABB & EPSON RC cells",
+          "Awarded official AUTOTECH Certification for prototype cell validation",
         ],
       },
     },
@@ -1043,6 +1032,36 @@ export const PROJECTS: ProjectItem[] = [
         placeholderSubtitle: "Factory floor integration at Autotech Machinery (Bac Ninh).",
       },
     ],
+    documentationSummary: {
+      eyebrow: "Offline Programming Workflow",
+      title: "Cycle & Path Optimization Pipeline",
+      items: [
+        {
+          code: "01",
+          title: "CAD Contour & Path Generation",
+          detail:
+            "Imported target workpiece geometry into Autotech’s proprietary Robotmaster pipeline to generate continuous 6-DOF deburring contours and trim excess air-cut moves.",
+        },
+        {
+          code: "02",
+          title: "Kinematics & Singularity Tuning",
+          detail:
+            "Audited wrist orientation transitions, joint limits, and collision envelopes offline in ABB RobotStudio and EPSON RC prior to physical robot dry runs.",
+        },
+        {
+          code: "03",
+          title: "TCP & Work-Object Calibration",
+          detail:
+            "Verified Tool Center Point (TCP) offsets, end-effector mounting alignment, and base coordinate transforms so simulated paths mapped accurately onto live fixtures.",
+        },
+        {
+          code: "04",
+          title: "Live Prototype Cycle Benchmarking",
+          detail:
+            "Executed side-by-side prototype cell timing runs against baseline trajectories, confirming a 25% cycle efficiency gain and earning AUTOTECH Certification.",
+        },
+      ],
+    },
   },
 ];
 

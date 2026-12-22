@@ -8,14 +8,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Calendar,
-  Download,
-  FileSpreadsheet,
-  FileText,
-  Film,
-  FolderInput,
-  ImageIcon,
   MapPin,
-  Play,
 } from "lucide-react";
 import {
   PROFILE,
@@ -46,8 +39,7 @@ function GalleryCard({
 }) {
   const [failed, setFailed] = useState(false);
   const isAvailable = Boolean(availableMedia[item.src]) && !failed;
-  const dropPath = `public${item.src}`;
-  const plateNumber = String(index + 1).padStart(2, "0");
+  const figureNumber = String(index + 1).padStart(2, "0");
 
   return (
     <motion.figure
@@ -83,52 +75,8 @@ function GalleryCard({
             />
           )
         ) : (
-          <div className="schematic-grid relative flex h-full w-full flex-col justify-between p-4 text-[#FFFFFF]">
-            <div className="pointer-events-none absolute inset-0 opacity-65">
-              <ProjectSchematic variant={project.schematicVariant} />
-            </div>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/90 via-transparent to-[#0A0A0A]/50"
-            />
-
-            <div className="relative z-10 flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 border border-[#525252] bg-[#0A0A0A]/95 px-2 py-0.5 text-[14px] uppercase tracking-[0.16em] text-[#FFFFFF]">
-                {item.type === "video" ? (
-                  <>
-                    <Film className="h-3 w-3" aria-hidden="true" />
-                    <span>Video {plateNumber}</span>
-                  </>
-                ) : (
-                  <>
-                    <ImageIcon className="h-3 w-3" aria-hidden="true" />
-                    <span>Figure {plateNumber}</span>
-                  </>
-                )}
-              </span>
-
-              <span className="border border-[#262626] bg-[#0A0A0A]/95 px-2 py-0.5 text-[14px] uppercase tracking-[0.14em] text-[#A3A3A3]">
-                Gallery Slot
-              </span>
-            </div>
-
-            <div className="relative z-10 mt-auto flex items-center gap-2.5 border border-[#262626] bg-[#0A0A0A]/95 px-3 py-2.5">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-[#262626] bg-[#121212] text-[#FFFFFF]">
-                {item.type === "video" ? (
-                  <Play className="h-3 w-3" aria-hidden="true" />
-                ) : (
-                  <FolderInput className="h-3 w-3" aria-hidden="true" />
-                )}
-              </span>
-              <div className="min-w-0">
-                <p className="text-[14px] uppercase tracking-[0.14em] text-[#A3A3A3]">
-                  Drop media file at
-                </p>
-                <code className="block truncate font-mono text-[15px] text-[#FFFFFF]">
-                  {dropPath}
-                </code>
-              </div>
-            </div>
+          <div className="relative flex h-full w-full items-center justify-center bg-[#0A0A0A] text-[#FFFFFF]">
+            <ProjectSchematic variant={project.schematicVariant} />
           </div>
         )}
       </div>
@@ -137,8 +85,8 @@ function GalleryCard({
         <p className="text-xs italic leading-relaxed text-[#A3A3A3]">
           {item.caption}
         </p>
-        <span className="tabular-nums-editorial shrink-0 text-[14px] uppercase tracking-[0.16em] text-[#737373]">
-          {item.type === "video" ? "MP4" : "FIG"} {plateNumber}
+        <span className="tabular-nums-editorial shrink-0 text-[14px] uppercase tracking-[0.14em] text-[#737373]">
+          {item.type === "video" ? "Video" : "Fig."} {figureNumber}
         </span>
       </figcaption>
     </motion.figure>
@@ -156,6 +104,10 @@ export function CaseStudyView({
     damping: 30,
     restDelta: 0.001,
   });
+
+  const availableGallery = (project.gallery ?? []).filter((item) =>
+    Boolean(availableMedia[item.src])
+  );
 
   const breakdownStages = [
     {
@@ -193,25 +145,25 @@ export function CaseStudyView({
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className="fixed inset-x-0 top-0 z-40 border-b border-[#262626] bg-[#0A0A0A]/92 backdrop-blur-md"
       >
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-4">
             <Link
               href="/#work"
-              className="group inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#FFFFFF] transition-opacity hover:opacity-80 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
+              className="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[13px] uppercase tracking-[0.12em] text-[#FFFFFF] transition-opacity hover:opacity-80 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF] sm:text-[14px] sm:tracking-[0.15em]"
             >
               <ArrowLeft
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+                className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5"
                 aria-hidden="true"
               />
               <span>Back to Proof of Work</span>
             </Link>
 
             <span
-              className="hidden h-3.5 w-px bg-[#262626] sm:inline-block"
+              className="hidden h-3.5 w-px shrink-0 bg-[#262626] sm:inline-block"
               aria-hidden="true"
             />
 
-            <span className="tabular-nums-editorial hidden text-[15px] uppercase tracking-[0.18em] text-[#A3A3A3] sm:inline-block">
+            <span className="tabular-nums-editorial hidden whitespace-nowrap text-[14px] uppercase tracking-[0.16em] text-[#A3A3A3] sm:inline-block">
               Dossier {project.index} / {String(PROJECTS.length).padStart(2, "0")}
             </span>
           </div>
@@ -219,10 +171,10 @@ export function CaseStudyView({
           <a
             href={PROFILE.cvPath}
             download={PROFILE.cvFileName}
-            className="inline-flex shrink-0 items-center gap-1 text-xs tracking-[0.08em] text-[#FFFFFF] underline-offset-4 transition-opacity hover:underline"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[13px] tracking-[0.06em] text-[#FFFFFF] underline-offset-4 transition-opacity hover:underline sm:text-[14px]"
           >
             <span>Download CV</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </a>
         </div>
 
@@ -243,11 +195,11 @@ export function CaseStudyView({
           className="border-b border-[#262626] pb-10"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="tabular-nums-editorial text-[15px] uppercase tracking-[0.2em] text-[#A3A3A3]">
+            <p className="tabular-nums-editorial text-[14px] uppercase tracking-[0.18em] text-[#A3A3A3] sm:text-[15px]">
               {project.index} / {project.category.toUpperCase()} · {project.year}
             </p>
 
-            <span className="tabular-nums-editorial text-xs uppercase tracking-[0.18em] text-[#FFFFFF]">
+            <span className="tabular-nums-editorial text-[14px] uppercase tracking-[0.16em] text-[#FFFFFF] sm:text-[15px]">
               — {project.metricBadge}
             </span>
           </div>
@@ -258,7 +210,7 @@ export function CaseStudyView({
 
           {/* Company, Role, Timeline, Location */}
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#A3A3A3]">
-            <span className="uppercase tracking-[0.14em] text-[#FFFFFF]">
+            <span className="uppercase tracking-[0.12em] text-[#FFFFFF]">
               {project.organization}
             </span>
             <span aria-hidden="true" className="text-[#525252]">
@@ -266,11 +218,11 @@ export function CaseStudyView({
             </span>
             <span className="text-[#D4D4D4]">{project.role}</span>
             <span className="tabular-nums-editorial inline-flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+              <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {project.timeline}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+              <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {project.location}
             </span>
           </div>
@@ -281,8 +233,8 @@ export function CaseStudyView({
           </p>
 
           {/* Tech Stack Tags (Open Editorial Strip) & Optional External Link */}
-          <div className="mt-8 flex flex-col justify-between gap-5 border-t border-neutral-800 pt-5 sm:flex-row sm:items-end">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs uppercase tracking-[0.12em] text-[#A3A3A3]">
+          <div className="mt-8 flex flex-col justify-between gap-5 border-t border-[#262626] pt-5 sm:flex-row sm:items-end">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] uppercase tracking-[0.11em] text-[#A3A3A3]">
               {project.tags.map((tag, idx) => (
                 <span key={tag} className="inline-flex items-center gap-2.5">
                   {idx > 0 ? (
@@ -300,7 +252,7 @@ export function CaseStudyView({
                 href={project.externalLink.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1.5 self-start border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#171717] transition-colors hover:bg-[#E5E5E5] sm:self-end"
+                className="inline-flex shrink-0 items-center gap-1.5 self-start whitespace-nowrap border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-2.5 text-[14px] font-semibold uppercase tracking-[0.14em] text-[#171717] transition-colors hover:bg-[#E5E5E5] sm:self-end"
               >
                 <span>{project.externalLink.label}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -309,15 +261,15 @@ export function CaseStudyView({
           </div>
         </motion.section>
 
-        {/* Full-Width Primary Media Showcase */}
+        {/* Full-Width Primary Media / Architecture Showcase */}
         <motion.section
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="border-b border-[#262626] py-12"
         >
-          <div className="mb-4 flex items-center justify-between gap-2">
-            <p className="text-[15px] uppercase tracking-[0.2em] text-[#A3A3A3]">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-[14px] uppercase tracking-[0.18em] text-[#A3A3A3] sm:text-[15px]">
               Primary Visual Showcase
             </p>
             {project.highlightNote ? (
@@ -337,7 +289,7 @@ export function CaseStudyView({
         {/* Deep-Dive Breakdown: Challenge -> Engineering Approach -> Solution -> Measurable Impact */}
         <section className="border-b border-[#262626] py-14">
           <div className="mb-8">
-            <p className="text-[15px] uppercase tracking-[0.2em] text-[#A3A3A3]">
+            <p className="text-[14px] uppercase tracking-[0.18em] text-[#A3A3A3] sm:text-[15px]">
               Engineering Breakdown
             </p>
             <h2 className="mt-2 text-2xl font-normal tracking-tight text-[#FFFFFF] sm:text-3xl">
@@ -356,11 +308,11 @@ export function CaseStudyView({
                 className={`pt-6 ${
                   stage.highlight
                     ? "border-t-2 border-[#FFFFFF]"
-                    : "border-t border-neutral-800"
+                    : "border-t border-[#262626]"
                 }`}
               >
                 <p
-                  className={`tabular-nums-editorial text-[15px] uppercase tracking-[0.18em] ${
+                  className={`tabular-nums-editorial text-[14px] uppercase tracking-[0.16em] sm:text-[15px] ${
                     stage.highlight ? "text-[#FFFFFF]" : "text-[#A3A3A3]"
                   }`}
                 >
@@ -388,7 +340,7 @@ export function CaseStudyView({
             className="border-b border-[#262626] py-14"
           >
             <div className="mb-6">
-              <p className="text-[15px] uppercase tracking-[0.2em] text-[#A3A3A3]">
+              <p className="text-[14px] uppercase tracking-[0.18em] text-[#A3A3A3] sm:text-[15px]">
                 Before vs. After Benchmark
               </p>
               <h2 className="mt-2 text-2xl font-normal tracking-tight text-[#FFFFFF] sm:text-3xl">
@@ -403,26 +355,26 @@ export function CaseStudyView({
           </motion.section>
         ) : null}
 
-        {/* Optional Multi-Image / Video Gallery Grid */}
-        {project.gallery && project.gallery.length > 0 ? (
+        {/* Multi-Image / Video Gallery Grid (Rendered only when real assets exist) */}
+        {availableGallery.length > 0 ? (
           <section className="border-b border-[#262626] py-14">
             <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
               <div>
-                <p className="text-[15px] uppercase tracking-[0.2em] text-[#A3A3A3]">
+                <p className="text-[14px] uppercase tracking-[0.18em] text-[#A3A3A3] sm:text-[15px]">
                   Project Media Archive
                 </p>
                 <h2 className="mt-2 text-2xl font-normal tracking-tight text-[#FFFFFF] sm:text-3xl">
                   Visual &amp; Video Gallery
                 </h2>
               </div>
-              <p className="tabular-nums-editorial text-xs uppercase tracking-[0.14em] text-[#A3A3A3]">
-                {String(project.gallery.length).padStart(2, "0")}{" "}
-                {project.gallery.length === 1 ? "Figure" : "Figures"}
+              <p className="tabular-nums-editorial text-[14px] uppercase tracking-[0.14em] text-[#A3A3A3]">
+                {String(availableGallery.length).padStart(2, "0")}{" "}
+                {availableGallery.length === 1 ? "Figure" : "Figures"}
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {project.gallery.map((item, idx) => (
+              {availableGallery.map((item, idx) => (
                 <GalleryCard
                   key={`${item.src}-${idx}`}
                   item={item}
@@ -435,80 +387,59 @@ export function CaseStudyView({
           </section>
         ) : null}
 
-        {/* Optional Engineering Deliverables (DFM PDFs & BOM Sheets) */}
-        {project.documents && project.documents.length > 0 ? (
+        {/* Restrained Engineering Documentation / Architecture Summary Block */}
+        {project.documentationSummary ? (
           <section className="border-b border-[#262626] py-14">
             <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
               <div>
-                <p className="text-[15px] uppercase tracking-[0.2em] text-[#A3A3A3]">
-                  Engineering Deliverables
+                <p className="text-[14px] uppercase tracking-[0.18em] text-[#A3A3A3] sm:text-[15px]">
+                  {project.documentationSummary.eyebrow}
                 </p>
                 <h2 className="mt-2 text-2xl font-normal tracking-tight text-[#FFFFFF] sm:text-3xl">
-                  DFM Drawings &amp; Bill of Materials
+                  {project.documentationSummary.title}
                 </h2>
               </div>
-              <p className="tabular-nums-editorial text-xs uppercase tracking-[0.14em] text-[#A3A3A3]">
-                {String(project.documents.length).padStart(2, "0")} Files
+              <p className="tabular-nums-editorial text-[14px] uppercase tracking-[0.14em] text-[#A3A3A3]">
+                {String(project.documentationSummary.items.length).padStart(
+                  2,
+                  "0"
+                )}{" "}
+                Disciplines
               </p>
             </div>
 
-            <div className="divide-y divide-neutral-800 border-y border-neutral-800">
-              {project.documents.map((doc) => {
-                const isPdf = doc.format === "PDF";
-                return (
-                  <a
-                    key={doc.id}
-                    href={doc.href}
-                    target={isPdf ? "_blank" : undefined}
-                    rel={isPdf ? "noopener noreferrer" : undefined}
-                    download={!isPdf ? true : undefined}
-                    className="group flex items-center justify-between gap-4 py-4 transition-colors hover:bg-[#121212] sm:px-3"
-                  >
-                    <div className="flex min-w-0 items-center gap-3.5">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-neutral-800 bg-[#0F0F0F] text-neutral-300 transition-colors group-hover:border-white group-hover:text-white">
-                        {isPdf ? (
-                          <FileText className="h-4 w-4" aria-hidden="true" />
-                        ) : (
-                          <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />
-                        )}
-                      </span>
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-[#FFFFFF]">
-                          {doc.title}
-                        </p>
-                        <p className="mt-0.5 truncate text-xs text-[#A3A3A3]">
-                          {doc.subtitle}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex shrink-0 items-center gap-3">
-                      <span className="tabular-nums-editorial border border-neutral-800 px-2 py-0.5 text-[14px] uppercase tracking-[0.16em] text-[#A3A3A3]">
-                        {doc.format}
-                      </span>
-                      {isPdf ? (
-                        <ArrowUpRight
-                          className="h-4 w-4 text-neutral-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
-                          aria-hidden="true"
-                        />
-                      ) : (
-                        <Download
-                          className="h-4 w-4 text-neutral-400 transition-transform duration-200 group-hover:translate-y-0.5 group-hover:text-white"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </div>
-                  </a>
-                );
-              })}
+            <div className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2">
+              {project.documentationSummary.items.map((item) => (
+                <motion.div
+                  key={item.code}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="border-t border-[#262626] pt-5"
+                >
+                  <p className="tabular-nums-editorial text-[14px] uppercase tracking-[0.16em] text-[#A3A3A3]">
+                    {item.code} · {item.title}
+                  </p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#D4D4D4]">
+                    {item.detail}
+                  </p>
+                </motion.div>
+              ))}
             </div>
+
+            {project.documentationSummary.ndaNote ? (
+              <p className="mt-8 border-t border-[#262626] pt-4 text-xs italic leading-relaxed text-[#737373]">
+                {project.documentationSummary.ndaNote}
+              </p>
+            ) : null}
           </section>
         ) : null}
 
         {/* Bottom Navigation: External Link + Next Project */}
         <section className="pt-14">
           {project.externalLink ? (
-            <div className="mb-12 flex flex-col items-start justify-between gap-4 border-b border-neutral-800 pb-10 sm:flex-row sm:items-center">
+            <div className="mb-12 flex flex-col items-start justify-between gap-4 border-b border-[#262626] pb-10 sm:flex-row sm:items-center">
               <div>
                 <p className="text-[14px] uppercase tracking-[0.18em] text-[#A3A3A3]">
                   External Publication
@@ -521,7 +452,7 @@ export function CaseStudyView({
                 href={project.externalLink.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1.5 border border-white bg-[#0A0A0A] px-4 py-2.5 text-xs uppercase tracking-[0.14em] text-white transition-colors hover:bg-white hover:text-black"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-white bg-[#0A0A0A] px-4 py-2.5 text-[14px] uppercase tracking-[0.14em] text-white transition-colors hover:bg-white hover:text-black"
               >
                 <span>{project.externalLink.label}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -535,19 +466,19 @@ export function CaseStudyView({
           >
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
               <div className="min-w-0">
-                <p className="tabular-nums-editorial text-[15px] uppercase tracking-[0.2em] text-[#A3A3A3]">
+                <p className="tabular-nums-editorial text-[14px] uppercase tracking-[0.18em] text-[#A3A3A3] sm:text-[15px]">
                   Next Project · {nextProject.index} /{" "}
                   {nextProject.category.toUpperCase()} · {nextProject.year}
                 </p>
                 <h3 className="mt-2.5 text-2xl font-normal tracking-tight text-[#FFFFFF] underline-offset-4 group-hover:underline sm:text-3xl">
                   {nextProject.title}
                 </h3>
-                <p className="mt-2 text-xs uppercase tracking-[0.14em] text-[#A3A3A3]">
+                <p className="mt-2 text-xs uppercase tracking-[0.12em] text-[#A3A3A3]">
                   {nextProject.organization} · {nextProject.metricBadge}
                 </p>
               </div>
 
-              <span className="inline-flex shrink-0 items-center gap-2 self-start border border-white bg-[#0A0A0A] px-4 py-2.5 text-xs uppercase tracking-[0.14em] text-white transition-colors duration-200 group-hover:bg-white group-hover:text-black sm:self-center">
+              <span className="inline-flex shrink-0 items-center gap-2 self-start whitespace-nowrap border border-white bg-[#0A0A0A] px-4 py-2.5 text-[14px] uppercase tracking-[0.14em] text-white transition-colors duration-200 group-hover:bg-white group-hover:text-black sm:self-center">
                 <span>Next Project</span>
                 <ArrowRight
                   className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"

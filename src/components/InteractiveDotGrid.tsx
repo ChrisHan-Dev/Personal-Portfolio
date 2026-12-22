@@ -2,10 +2,10 @@
 
 import { useEffect, useRef } from "react";
 
-const DOT_RADIUS = 1.2;
+const DOT_RADIUS = 1.1;
 const DOT_SPACING = 28;
-const BASE_ALPHA = 0.14;
-const MAX_ALPHA = 0.65;
+const BASE_ALPHA = 0.1;
+const MAX_ALPHA = 0.42;
 const INTERACTION_RADIUS = 150;
 const INTERACTION_RADIUS_SQ = INTERACTION_RADIUS * INTERACTION_RADIUS;
 const MAX_DISPLACEMENT = 5;

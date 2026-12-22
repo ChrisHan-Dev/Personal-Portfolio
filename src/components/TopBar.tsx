@@ -40,22 +40,22 @@ export function TopBar() {
           : "border-b border-[#262626]/60 bg-[#0A0A0A]/55 backdrop-blur-sm"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:gap-4 lg:px-8">
         {/* Left: Editorial Wordmark + Subtle Monochrome Status Indicator */}
-        <div className="flex min-w-0 items-center gap-4 sm:gap-6">
+        <div className="flex min-w-0 items-center gap-4 xl:gap-5">
           <a
             href="#intro"
-            className="shrink-0 text-sm font-normal uppercase tracking-[0.22em] text-[#FFFFFF] transition-opacity hover:opacity-80"
+            className="shrink-0 whitespace-nowrap text-[14px] font-normal uppercase tracking-[0.18em] text-[#FFFFFF] transition-opacity hover:opacity-80 sm:text-[16px] sm:tracking-[0.22em]"
           >
             {PROFILE.brandMark}
           </a>
 
           <span
-            className="hidden h-3.5 w-px bg-[#262626] md:inline-block"
+            className="hidden h-3.5 w-px shrink-0 bg-[#262626] lg:inline-block"
             aria-hidden="true"
           />
 
-          <p className="hidden items-center gap-2 truncate text-xs tracking-[0.06em] text-[#A3A3A3] md:inline-flex">
+          <p className="hidden min-w-0 items-center gap-2 truncate text-[14px] tracking-[0.04em] text-[#A3A3A3] lg:inline-flex">
             <span
               className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFFFFF]"
               aria-hidden="true"
@@ -64,15 +64,15 @@ export function TopBar() {
           </p>
         </div>
 
-        {/* Right: Tactile Action Cluster */}
-        <div className="flex items-center gap-4 sm:gap-6">
+        {/* Right: Tactile Action Cluster (Never Wraps) */}
+        <div className="flex shrink-0 items-center gap-3 sm:gap-5 lg:gap-5 xl:gap-6">
           <a
             href={PROFILE.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative hidden items-center gap-2 text-xs uppercase tracking-[0.12em] text-neutral-300 transition-colors duration-300 hover:text-white sm:inline-flex"
+            className="group relative hidden shrink-0 items-center gap-1.5 whitespace-nowrap text-[14px] uppercase tracking-[0.11em] text-neutral-300 transition-colors duration-300 hover:text-white sm:inline-flex"
           >
-            <LinkedInIcon className="h-4 w-4" />
+            <LinkedInIcon className="h-3.5 w-3.5 shrink-0" />
             <span className="relative">
               LinkedIn
               <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-white transition-transform duration-300 group-hover:scale-x-100" />
@@ -83,9 +83,9 @@ export function TopBar() {
             href={PROFILE.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative hidden items-center gap-2 text-xs uppercase tracking-[0.12em] text-neutral-300 transition-colors duration-300 hover:text-white sm:inline-flex"
+            className="group relative hidden shrink-0 items-center gap-1.5 whitespace-nowrap text-[14px] uppercase tracking-[0.11em] text-neutral-300 transition-colors duration-300 hover:text-white sm:inline-flex"
           >
-            <GitHubIcon className="h-4 w-4" />
+            <GitHubIcon className="h-3.5 w-3.5 shrink-0" />
             <span className="relative">
               GitHub
               <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-white transition-transform duration-300 group-hover:scale-x-100" />
@@ -95,10 +95,10 @@ export function TopBar() {
           <a
             href={PROFILE.cvPath}
             download={PROFILE.cvFileName}
-            className="group inline-flex items-center gap-2 border border-neutral-500 px-3.5 py-1.5 text-xs uppercase tracking-widest text-white transition-all duration-300 hover:bg-white hover:text-black"
+            className="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-neutral-500 px-2.5 py-1.5 text-[13px] uppercase tracking-[0.08em] text-white transition-all duration-300 hover:border-white hover:bg-white hover:text-black sm:gap-2 sm:px-3.5 sm:text-[14px] sm:tracking-[0.12em]"
           >
             <Download
-              className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5"
+              className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-y-0.5"
               aria-hidden="true"
             />
             <span>Download CV</span>
@@ -112,7 +112,7 @@ export function TopBar() {
               mobileMenuOpen ? "Close section index" : "Open section index"
             }
             aria-expanded={mobileMenuOpen}
-            className="inline-flex h-8 w-8 items-center justify-center border border-[#262626] bg-[#121212] text-[#A3A3A3] transition-colors hover:border-[#FFFFFF] hover:text-[#FFFFFF] lg:hidden"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-[#262626] bg-[#121212] text-[#A3A3A3] transition-colors hover:border-[#FFFFFF] hover:text-[#FFFFFF] lg:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -141,9 +141,9 @@ export function TopBar() {
             className="overflow-hidden border-t border-[#262626] bg-[#0A0A0A]/98 lg:hidden"
           >
             <div className="px-4 py-4 sm:px-6">
-              <p className="mb-3 flex items-center gap-2 text-xs text-[#A3A3A3] md:hidden">
+              <p className="mb-3 flex items-center gap-2 text-[14px] text-[#A3A3A3] lg:hidden">
                 <span
-                  className="inline-block h-1.5 w-1.5 rounded-full bg-[#FFFFFF]"
+                  className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFFFFF]"
                   aria-hidden="true"
                 />
                 <span>{PROFILE.statusLabel}</span>
@@ -155,7 +155,7 @@ export function TopBar() {
                     key={item.id}
                     href={`#${item.id}`}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between py-3 text-xs uppercase tracking-[0.16em] text-[#A3A3A3] transition-colors hover:text-[#FFFFFF]"
+                    className="flex items-center justify-between py-3 text-[14px] uppercase tracking-[0.14em] text-[#A3A3A3] transition-colors hover:text-[#FFFFFF]"
                   >
                     <span className="tabular-nums-editorial">{item.code}</span>
                     <span>{item.label}</span>
@@ -168,7 +168,7 @@ export function TopBar() {
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs text-[#A3A3A3] hover:text-[#FFFFFF]"
+                  className="inline-flex items-center gap-1 text-[14px] text-[#A3A3A3] hover:text-[#FFFFFF]"
                 >
                   <span>LinkedIn</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -177,7 +177,7 @@ export function TopBar() {
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs text-[#A3A3A3] hover:text-[#FFFFFF]"
+                  className="inline-flex items-center gap-1 text-[14px] text-[#A3A3A3] hover:text-[#FFFFFF]"
                 >
                   <span>GitHub</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

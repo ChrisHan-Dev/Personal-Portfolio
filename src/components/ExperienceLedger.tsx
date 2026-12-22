@@ -500,58 +500,134 @@ function InlineSymboticSop({
   return (
     <div
       onClick={(e) => e.stopPropagation()}
-      className="mt-7 border-t border-neutral-800 pt-6"
+      className="mt-7 border-t border-[#262626] pt-6"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#FFFFFF]">
+        <p className="text-[14px] font-bold uppercase tracking-[0.16em] text-[#FFFFFF]">
           Symbotic 4-Tier SOP Progression
         </p>
-        <span className="tabular-nums-editorial text-xs font-semibold uppercase tracking-[0.14em] text-[#A3A3A3]">
+        <span className="tabular-nums-editorial text-[14px] font-semibold uppercase tracking-[0.12em] text-[#A3A3A3]">
           Step 0{activeLevel.step} / 04 · {activeLevel.scopeBadge}
         </span>
       </div>
 
-      {/* Inline Underline SOP Switcher */}
-      <div
-        role="tablist"
-        aria-label="Symbotic SOP progression tiers"
-        className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-neutral-800 pb-2.5"
-      >
-        {SYMBOTIC_PROGRESSION.map((lvl, idx) => {
-          const isSelected = idx === selectedStep;
-          const label = SYMBOTIC_COMPACT_LABELS[lvl.code] ?? lvl.shortLabel;
+      {/* Scrollable 4-Tier SOP Matrix Table (graceful horizontal scroll on mobile) */}
+      <div className="mt-4 overflow-x-auto pb-1">
+        <table
+          aria-label="Symbotic 4-tier SOP progression overview"
+          className="w-full min-w-[580px] border-collapse text-left"
+        >
+          <thead>
+            <tr className="border-b border-[#262626] text-[13px] uppercase tracking-[0.14em] text-[#737373]">
+              <th scope="col" className="py-2.5 pr-4 font-semibold">
+                Tier
+              </th>
+              <th scope="col" className="py-2.5 pr-4 font-semibold">
+                Operational Scope
+              </th>
+              <th scope="col" className="py-2.5 pr-4 font-semibold">
+                Systems Focus
+              </th>
+              <th scope="col" className="py-2.5 font-semibold">
+                Outcome
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[#262626]">
+            {SYMBOTIC_PROGRESSION.map((lvl, idx) => {
+              const isSelected = idx === selectedStep;
+              const label = SYMBOTIC_COMPACT_LABELS[lvl.code] ?? lvl.shortLabel;
 
-          return (
-            <button
-              key={lvl.code}
-              type="button"
-              role="tab"
-              aria-selected={isSelected}
-              onClick={(e) => {
-                e.stopPropagation();
-                onSelectStep(idx);
-              }}
-              className={`relative pb-1 text-xs uppercase tracking-[0.14em] transition-colors focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#FFFFFF] ${
-                isSelected
-                  ? "font-bold text-[#FFFFFF]"
-                  : "font-normal text-[#737373] hover:text-[#D4D4D4]"
-              }`}
-            >
-              <span className="tabular-nums-editorial mr-1.5 opacity-70">
-                0{lvl.step}
-              </span>
-              <span>{label}</span>
-              {isSelected ? (
-                <motion.span
-                  layoutId={`${prefix}-sop-underline`}
-                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  className="absolute inset-x-0 -bottom-[11px] h-[2px] bg-[#FFFFFF]"
-                  aria-hidden="true"
-                />
-              ) : null}
-            </button>
-          );
-        })}
+              return (
+                <tr
+                  key={lvl.code}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSelectStep(idx);
+                  }}
+                  className={`cursor-pointer transition-colors ${
+                    isSelected
+                      ? "bg-[#151515] text-[#FFFFFF]"
+                      : "text-[#A3A3A3] hover:bg-[#111111] hover:text-[#E5E5E5]"
+                  }`}
+                >
+                  <td className="whitespace-nowrap py-3 pr-4 align-top">
+                    <span
+                      className={`inline-flex items-center gap-2 text-[14px] uppercase tracking-[0.12em] ${
+                        isSelected ? "font-bold text-[#FFFFFF]" : "font-normal"
+                      }`}
+                    >
+                      <span
+                        className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${
+                          isSelected ? "bg-[#FFFFFF]" : "bg-[#404040]"
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span className="tabular-nums-editorial opacity-70">
+                        0{lvl.step}
+                      </span>
+                      <span>{label}</span>
+                    </span>
+                  </td>
+                  <td className="whitespace-nowrap py-3 pr-4 align-top text-[14px] text-[#D4D4D4]">
+                    {lvl.scopeBadge}
+                  </td>
+                  <td className="py-3 pr-4 align-top text-[14px] leading-snug text-[#A3A3A3]">
+                    {lvl.systemsFocus.slice(0, 3).join(" · ")}
+                  </td>
+                  <td className="py-3 align-top text-[14px] italic leading-snug text-[#A3A3A3]">
+                    {lvl.operationalOutcome}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Inline Horizontally Scrollable SOP Tab Switcher */}
+      <div className="mt-5 overflow-x-auto border-b border-[#262626]">
+        <div
+          role="tablist"
+          aria-label="Symbotic SOP progression tiers"
+          className="flex min-w-max flex-nowrap items-center gap-x-6 pb-2.5"
+        >
+          {SYMBOTIC_PROGRESSION.map((lvl, idx) => {
+            const isSelected = idx === selectedStep;
+            const label = SYMBOTIC_COMPACT_LABELS[lvl.code] ?? lvl.shortLabel;
+
+            return (
+              <button
+                key={lvl.code}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelectStep(idx);
+                }}
+                className={`relative whitespace-nowrap pb-1 text-[14px] uppercase tracking-[0.13em] transition-colors focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#FFFFFF] ${
+                  isSelected
+                    ? "font-bold text-[#FFFFFF]"
+                    : "font-normal text-[#737373] hover:text-[#D4D4D4]"
+                }`}
+              >
+                <span className="tabular-nums-editorial mr-1.5 opacity-70">
+                  0{lvl.step}
+                </span>
+                <span>{label}</span>
+                {isSelected ? (
+                  <motion.span
+                    layoutId={`${prefix}-sop-underline`}
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-x-0 -bottom-[11px] h-[2px] bg-[#FFFFFF]"
+                    aria-hidden="true"
+                  />
+                ) : null}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <AnimatePresence mode="wait">
@@ -561,7 +637,7 @@ function InlineSymboticSop({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.2 }}
-          className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-12"
+          className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-12"
         >
           <div className="md:col-span-5">
             <h4 className="text-lg font-bold text-[#FFFFFF]">
@@ -571,7 +647,7 @@ function InlineSymboticSop({
               {activeLevel.summary}
             </p>
           </div>
-          <div className="border-l border-neutral-800 pl-4 md:col-span-7">
+          <div className="border-t border-[#262626] pt-4 md:col-span-7 md:border-l md:border-t-0 md:pl-5 md:pt-0">
             <ul className="space-y-1.5 text-sm leading-relaxed text-[#D4D4D4]">
               {activeLevel.responsibilities.map((resp) => (
                 <li key={resp} className="flex gap-2.5">
@@ -616,9 +692,9 @@ function MilestoneDossierPanel({
   return (
     <div className="border-t-2 border-[#FFFFFF] pt-7">
       {/* Top Row: Clear Title, Role, Metadata & Close Button */}
-      <div className="flex flex-col justify-between gap-4 border-b border-neutral-800 pb-6 md:flex-row md:items-start">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#262626] pb-6 md:flex-row md:items-start">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#A3A3A3]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] font-semibold uppercase tracking-[0.14em] text-[#A3A3A3]">
             <span className="tabular-nums-editorial inline-flex items-center gap-1.5 text-[#FFFFFF]">
               <Calendar className="h-3.5 w-3.5 text-[#A3A3A3]" aria-hidden="true" />
               {item.period}
@@ -653,7 +729,7 @@ function MilestoneDossierPanel({
             type="button"
             onClick={onClose}
             aria-label="Close experience details"
-            className="inline-flex shrink-0 items-center gap-1.5 self-start border border-neutral-700 px-3 py-1.5 text-[15px] font-semibold uppercase tracking-[0.16em] text-[#D4D4D4] transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0A0A0A]"
+            className="inline-flex shrink-0 items-center gap-1.5 self-start whitespace-nowrap border border-neutral-700 px-3 py-1.5 text-[14px] font-semibold uppercase tracking-[0.14em] text-[#D4D4D4] transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0A0A0A]"
           >
             <span>Close</span>
             <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -664,7 +740,7 @@ function MilestoneDossierPanel({
       {/* Main Content Body: Clear 2-Column Hierarchy (Overview Left | Bold Key Deliverables Right) */}
       <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-12">
         <div className="md:col-span-5">
-          <p className="text-[15px] font-bold uppercase tracking-[0.18em] text-[#A3A3A3]">
+          <p className="text-[14px] font-bold uppercase tracking-[0.16em] text-[#A3A3A3]">
             Role Overview
           </p>
           <p className="mt-2.5 text-base leading-relaxed text-[#E5E5E5]">
@@ -677,7 +753,7 @@ function MilestoneDossierPanel({
                 href={item.externalLink.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 border border-[#FFFFFF] bg-[#0A0A0A] px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-[#FFFFFF] transition-colors hover:bg-[#FFFFFF] hover:text-[#0A0A0A]"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap border border-[#FFFFFF] bg-[#0A0A0A] px-4 py-2 text-[14px] font-bold uppercase tracking-[0.14em] text-[#FFFFFF] transition-colors hover:bg-[#FFFFFF] hover:text-[#0A0A0A]"
               >
                 <span>{item.externalLink.label}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -686,8 +762,8 @@ function MilestoneDossierPanel({
           ) : null}
         </div>
 
-        <div className="border-l border-neutral-800 pl-5 md:col-span-7">
-          <p className="text-[15px] font-bold uppercase tracking-[0.18em] text-[#FFFFFF]">
+        <div className="border-t border-[#262626] pt-5 md:col-span-7 md:border-l md:border-t-0 md:pl-5 md:pt-0">
+          <p className="text-[14px] font-bold uppercase tracking-[0.16em] text-[#FFFFFF]">
             Key Impact &amp; Deliverables
           </p>
 
@@ -782,7 +858,7 @@ export function ExperienceLedger() {
   return (
     <section
       id="experience"
-      className="relative scroll-mt-16 border-b border-neutral-800 py-24 sm:py-32"
+      className="relative scroll-mt-16 border-b border-[#262626] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -791,10 +867,10 @@ export function ExperienceLedger() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-14 flex flex-col justify-between gap-4 border-b border-neutral-800 pb-8 md:flex-row md:items-end"
+          className="mb-14 flex flex-col justify-between gap-4 border-b border-[#262626] pb-8 md:flex-row md:items-end"
         >
           <div>
-            <p className="tabular-nums-editorial text-[15px] font-semibold uppercase tracking-[0.2em] text-[#A3A3A3]">
+            <p className="tabular-nums-editorial text-[14px] font-semibold uppercase tracking-[0.2em] text-[#A3A3A3] sm:text-[15px]">
               02 / Experience
             </p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-5xl">
@@ -809,7 +885,7 @@ export function ExperienceLedger() {
           onMouseLeave={() => setHoveredId(null)}
           className="relative hidden md:block"
         >
-          <div className="relative mx-auto mb-24 mt-20 aspect-[1000/540] w-full max-w-[980px] min-h-[500px]">
+          <div className="relative mx-auto mb-28 mt-24 aspect-[1000/540] w-full max-w-[980px] min-h-[480px] lg:mb-32">
             {/* Continuous Winding S-Curve SVG + Thick Robotic Arm Tracer */}
             <svg
               viewBox="0 0 1000 540"
@@ -906,15 +982,13 @@ export function ExperienceLedger() {
                 >
                   <div className="relative flex items-center">
                     <div className="relative px-1 text-right">
-                      <p className="font-reaga whitespace-nowrap text-2xl font-normal tracking-wider text-white lg:text-4xl">
+                      <p className="font-reaga whitespace-nowrap text-xl font-normal tracking-wider text-white lg:text-3xl xl:text-[2.25rem]">
                         Career Milestone
                       </p>
-                      <p className="tabular-nums-editorial mt-1.5 whitespace-nowrap text-[14px] font-semibold uppercase tracking-[0.22em] text-[#A3A3A3]">
+                      <p className="tabular-nums-editorial mt-1 whitespace-nowrap text-[13px] font-semibold uppercase tracking-[0.2em] text-[#A3A3A3] lg:text-[14px]">
                         2023 — Present
                       </p>
                     </div>
-
-                    
                   </div>
                 </div>
               ) : null}
@@ -962,14 +1036,14 @@ export function ExperienceLedger() {
                     isSelected ? "z-20" : "z-10"
                   }`}
                 >
-                  <div className="flex w-52 flex-col items-center lg:w-56">
-                    <div className="flex items-center gap-2">
+                  <div className="flex w-44 flex-col items-center lg:w-52 xl:w-56">
+                    <div className="flex items-center gap-1.5">
                       <MilestoneIcon
                         icon={geo.icon}
                         active={isSelected || isHovered}
                       />
                       <span
-                        className={`tabular-nums-editorial text-xs font-bold uppercase tracking-[0.18em] transition-colors ${
+                        className={`tabular-nums-editorial whitespace-nowrap text-[13px] font-bold uppercase tracking-[0.14em] transition-colors lg:text-[14px] ${
                           isSelected || isHovered
                             ? "text-[#FFFFFF]"
                             : "text-[#A3A3A3]"
@@ -980,7 +1054,7 @@ export function ExperienceLedger() {
                     </div>
 
                     <span
-                      className={`mt-1.5 block text-xl font-bold leading-tight tracking-tight transition-colors lg:text-2xl ${
+                      className={`mt-1 block text-base font-bold leading-tight tracking-tight transition-colors lg:text-lg xl:text-xl ${
                         isSelected || isHovered
                           ? "text-[#FFFFFF]"
                           : "text-[#E5E5E5]"
@@ -989,12 +1063,12 @@ export function ExperienceLedger() {
                       {item.shortLabel}
                     </span>
 
-                    <span className="mt-1 block text-xs font-normal leading-snug text-[#A3A3A3]">
+                    <span className="mt-0.5 block text-[13px] font-normal leading-snug text-[#A3A3A3] lg:text-[14px]">
                       {item.role}
                     </span>
 
                     <span
-                      className={`mt-1.5 block text-[14px] font-semibold uppercase tracking-[0.18em] transition-opacity ${
+                      className={`mt-1 block whitespace-nowrap text-[12px] font-semibold uppercase tracking-[0.14em] transition-opacity lg:text-[13px] ${
                         isSelected
                           ? "text-[#FFFFFF] opacity-100"
                           : isHovered
@@ -1036,7 +1110,7 @@ export function ExperienceLedger() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                className="mt-4 flex items-center justify-between border-t border-neutral-800 pt-4 text-xs uppercase tracking-[0.16em] text-[#737373]"
+                className="mt-4 flex items-center justify-between border-t border-[#262626] pt-4 text-[14px] uppercase tracking-[0.16em] text-[#737373]"
               >
                 <span className="tabular-nums-editorial font-semibold">
                   2023 → 2026–Present Trajectory
@@ -1070,7 +1144,7 @@ export function ExperienceLedger() {
             />
           </svg>
 
-          <div className="divide-y divide-neutral-800">
+          <div className="divide-y divide-[#262626]">
             {CHRONOLOGICAL_EXPERIENCE.map((item) => {
               const geo = NODE_GEOMETRY[item.id];
               const isOpen = selectedId === item.id;

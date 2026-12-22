@@ -18,11 +18,11 @@ export function ImpactToggleWidget({
 
   return (
     <div className="py-2">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800 pb-4">
-        <p className="text-[15px] uppercase tracking-[0.18em] text-[#A3A3A3]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#262626] pb-4">
+        <p className="text-[14px] uppercase tracking-[0.16em] text-[#A3A3A3] sm:text-[15px]">
           Workflow Impact Toggle · {toggle.title}
         </p>
-        <span className="tabular-nums-editorial text-xs uppercase tracking-[0.16em] text-[#FFFFFF]">
+        <span className="tabular-nums-editorial text-[14px] uppercase tracking-[0.14em] text-[#FFFFFF]">
           {activeState.metric}
         </span>
       </div>
@@ -45,10 +45,10 @@ export function ImpactToggleWidget({
               role="tab"
               aria-selected={isSelected}
               onClick={() => setMode(key)}
-              className={`relative overflow-hidden rounded-[2px] border px-4 py-2.5 text-left text-xs uppercase tracking-[0.12em] transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF] ${
+              className={`relative overflow-hidden rounded-[2px] border px-4 py-2.5 text-left text-[13px] uppercase tracking-[0.11em] transition-colors focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF] sm:text-[14px] ${
                 isSelected
                   ? "border-[#FFFFFF] text-[#171717]"
-                  : "border-neutral-800 bg-transparent text-[#A3A3A3] hover:border-neutral-600 hover:text-[#FFFFFF]"
+                  : "border-[#262626] bg-transparent text-[#A3A3A3] hover:border-neutral-600 hover:text-[#FFFFFF]"
               }`}
             >
               {isSelected ? (

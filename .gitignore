@@ -37,3 +37,14 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local raw engineering assets, sensitive docs & large archives
+Autotech 2023/
+Autotech 2025/
+RMIT capstone project/
+reaga_vintage.zip
+*.STEP
+*.step
+*.SLDPRT
+*.SLDASM
+My Documents*.zip
